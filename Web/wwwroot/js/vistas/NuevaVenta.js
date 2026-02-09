@@ -67,7 +67,7 @@ $(document).ready(function () {
                             categoria: item.categoria,
                             urlImagen: item.urlImagen,
                             precio: parseFloat(item.precio),
-
+                            stock: item.stock,
 
                         }
                     ))
@@ -131,14 +131,13 @@ $("#cboBuscarProducto").on("select2:select", function (e) {
 
     swal({
         title: data.marca,
-        text: data.text,
+        text: data.text + "\n" + "stock: " + data.stock,
         imageUrl: data.urlImagen,
         type:"input",
         showCancelButton: true,
         closeOnConfirm: false,
         inputPlaceholder: "Ingrese la Cantidad",
-    }, function (cantidad)
-    {
+    }, function (cantidad) {
         if (cantidad === false) return false;
         if (cantidad === "") {
             toastr.warning("", "Necesita ingresar la cantidad");
@@ -147,6 +146,10 @@ $("#cboBuscarProducto").on("select2:select", function (e) {
         if (isNaN(parseInt(cantidad))) {
             toastr.warning("", "Ingrese un valor numérico válido");
             return false;
+        }
+        if (cantidad > data.stock) {
+            toastr.warning("", "La cantidad ingresada no puede se mayor a lo que se encuentra registrado en stock");
+            return false;    
         }
 
         //obtjeto producto para agregar al detalle de venta osea al array productosParaVenta para la tabla y la venta
@@ -190,8 +193,8 @@ function MostrarPrecioProductos() {
                 ),
                 $("<td>").text(item.descripcionProducto),
                 $("<td>").text(item.cantidad),
-                $("<td>").text(parseFloat(item.precio).toFixed(2)),
-                $("<td>").text(parseFloat(item.total).toFixed(2))
+                $("<td>").text(parseFloat(item.precio).toFixed(2) + "C$"),
+                $("<td>").text(parseFloat(item.total).toFixed(2) + "C$")
 
             )
 

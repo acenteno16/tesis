@@ -28,7 +28,6 @@ public interface IUsuarioService
     //Profile
     Task<bool> ChangePass(int idUsuario, string pass, string newPass);
 
-
     Task<bool> RestorePass(string email, string urlPlantillaCorreo);
 
 }

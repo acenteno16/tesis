@@ -5,6 +5,7 @@ namespace LayerEntity;
 
 public partial class Configuracion
 {
+    public int Id { get; set; }
     public string? Recurso { get; set; }
 
     public string? Propiedad { get; set; }
