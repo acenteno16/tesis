@@ -11,6 +11,7 @@ namespace LayerBusiness.Interface
     {
         public Task<List<Cliente>> ListarCliente();
         public Task<Cliente> ObtenerCliente(int id);
+        public Task<List<Cliente>> ObtenerClientePorNombre(string nombre);
         public Task<Cliente> GuardarCliente(Cliente tipoCliente);
         public Task<bool> EditarCliente(Cliente tipoCliente);
         public Task<bool> EliminarCliente(int id);

@@ -18,7 +18,7 @@
             { "data": 'direccion' },
             { "data": 'fechaRegistro', visible: false },
             { "data": 'activo', visible: false },
-            { "data": 'idTipoCliente', visible: false },
+            //{ "data": 'idTipoCliente', visible: false },
             { "data": 'tipoCliente' },
             {
                 defaultContent:
@@ -45,19 +45,21 @@
             url: 'https://cdn.datatables.net/plug-ins/1.11.5/i18n/es-ES.json'
         }
     })
+
+    $.get("/Administracion/ListTipoCliente", function (data) {
+        let select = $("#cboTipoCliente");
+        select.empty();
+        console.log(data)
+        $.each(data.data, function (index, value) {
+            select.append(
+                `<option value="${value.nombre}">${value.nombre}</option>`
+            );
+        })
+    });
 })
 
-function MostrarModal(modelo = MODELO_BASE) {
-    $("#txtId").val(modelo.idUsuario)
-    $("#txtNombre").val(modelo.nombre)
-    $("#txtCorreo").val(modelo.correo)
-    $("#txtTelefono").val(modelo.telefono),
-    $("#cboRol").val(modelo.idRol == 0 ? $("#cboRol option:first").val() : modelo.idRol)
-    $("#cboEstado").val(modelo.esActivo)
-    $("#txtFoto").val("")
-    $("#imgUsuario").attr("src", modelo.urlFoto)
-    $("#modalData").modal("show")
-}
+
+
 
 const Tipo_Cliente =
 {
@@ -68,7 +70,7 @@ const Tipo_Cliente =
 
 const Cliente =
 {
-    idCliente: 0,
+    id: 0,
     nombre: "",
     documento: "",
     numeroRuc: "",
@@ -77,26 +79,32 @@ const Cliente =
     direccion: "",
     fechaRegistro: "",
     activo: false,
-    tipoCliente: Tipo_Cliente
+    tipoCliente:""
 }
 
-function MostrarModalTipoCliente(modelo = Tipo_Cliente) {
-    $("#txtIdTipoCliente").val(modelo.id)
+function MostrarModal(modelo = Cliente) {
+    $("#txtId").val(modelo.id)
     $("#txtNombre").val(modelo.nombre)
-    $("#txtDescripcion").val(modelo.descripcion)
+    $("#txtDocumento").val(modelo.documento)
+    $("#txtNumeroRuc").val(modelo.numeroRuc)
+    $("#txtCorreo").val(modelo.correo)
+    $("#txtTelefono").val(modelo.telefono)
+    $("#txtDireccion").val(modelo.direccion)
+    $("#txtFechaRegistro").val(modelo.fechaRegistro)
+    $("#cboTipoCliente").val(modelo.tipoCliente)
     $("#modalData").modal("show")
 }
 
 // editar
 let TipoClienteSeleccionado;
-$("#TipoClientTable tbody").on("click", ".btn-editar", function () {
+$("#tbdata tbody").on("click", ".btn-editar", function () {
     TipoClienteSeleccionado = $(this).closest("tr");
     const data = tablaTipoCliente.row(TipoClienteSeleccionado).data();
-    MostrarModalTipoCliente(data);
+    MostrarModal(data);
 })
 
 // eliminar
-$("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
+$("#tbdata tbody").on("click", ".btn-eliminar", function () {
     let fila;
     if ($(this).closest("tr").hasClass("child")) {
         fila = $(this).closest("tr").prev();
@@ -109,7 +117,7 @@ $("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
 
     swal({
         title: "Esta Seguro?",
-        text: `Eliminar el tipo de cliente: ${data.nombre}`,
+        text: `Eliminar el cliente: ${data.nombre}`,
         type: "warning",
         showCancelButton: true,
         confirmButtonClass: "btn-danger",
@@ -121,7 +129,7 @@ $("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
         if (respuesta == true) {
             $(".showSweetAlert").LoadingOverlay("show");
 
-            fetch(`/Administracion/DeleteTipoCliente?id=${data.id}`, {
+            fetch(`/Clientes/DeleteCliente?id=${data.id}`, {
                 method: "DELETE",
             }).then(response => {
 
@@ -131,7 +139,7 @@ $("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
                 if (responseJson.estado) {
                     tablaData.row(fila).remove().draw()
 
-                    swal("Listo!", "Usuario Eliminado", "success")
+                    swal("Listo!", "Cliente Eliminado", "success")
                 } else {
                     swal("Error!", responseJson.mensaje, "error")
                 }
@@ -141,12 +149,12 @@ $("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
     )
 })
 
-$("#btnNuevoTipoCliente").click(function () {
-    MostrarModalTipoCliente();
+$("#btnNuevo").click(function () {
+    MostrarModal();
 })
 
 // editar y crear
-$("#btnGuardarTipoCliente").click(function () {
+$("#btnGuardar").click(function () {
     //validando campos
     const inputs = $("input.input-validar").serializeArray();//imputs con clase validar
     const inputs_sin_valor = inputs.filter((item) => item.value.trim() == "")//obtiene los inputs que estan vacios
@@ -161,12 +169,19 @@ $("#btnGuardarTipoCliente").click(function () {
     }
 
 
-    const modelo = structuredClone(Tipo_Cliente)//copiando el modelobase
+    const modelo = structuredClone(Cliente)//copiando el modelobase
 
-    modelo["id"] = parseInt($("#txtIdTipoCliente").val())
+    modelo["id"] = parseInt($("#txtId").val())
     modelo["nombre"] = $("#txtNombre").val()
-    modelo["descripcion"] = $("#txtDescripcion").val()
-
+    modelo["documento"] = $("#txtDocumento").val()
+    modelo["numeroRuc"] = $("#txtNumeroRuc").val()
+    modelo["correo"] = $("#txtCorreo").val(),
+    modelo["telefono"] = $("#txtTelefono").val()
+    modelo["direccion"] = $("#txtDireccion").val()
+    modelo["tipoCliente"] = $("#cboTipoCliente").val()
+    modelo["fechaRegistro"] = $("#txtFechaRegistro").val()
+    modelo["activo"] = true;
+    
     const formData = new FormData();
 
     formData.append("modelo", JSON.stringify(modelo))
@@ -175,7 +190,7 @@ $("#btnGuardarTipoCliente").click(function () {
 
     //creando un recurso 
     if (modelo.id == 0) {
-        fetch("/Administracion/CreateTipoCliente", {
+        fetch("/Clientes/CreateCliente", {
             method: "POST",
             body: formData
         }).then(response => {
@@ -185,7 +200,7 @@ $("#btnGuardarTipoCliente").click(function () {
         }).then(responseJson => {
             if (responseJson.estado) {
 
-                tablaData.row.add(responseJson.objeto).draw(false)
+                tablaTipoCliente.row.add(responseJson.objeto).draw(false)
 
                 $("#modalData").modal("hide")
                 swal("Listo!", "Tipo de cliente creado", "success")
@@ -195,7 +210,7 @@ $("#btnGuardarTipoCliente").click(function () {
         })
 
     } else {
-        fetch("/Administracion/UpdateTipoCliente", {
+        fetch("/Clientes/UpdateCliente", {
             method: "PUT",
             body: formData
         }).then(response => {

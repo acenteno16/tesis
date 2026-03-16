@@ -423,7 +423,8 @@ $("#btnGuardarTipoCliente").click(function () {
    
     const modelo = structuredClone(Tipo_Cliente)//copiando el modelobase
 
-    modelo["id"] = parseInt($("#txtIdTipoCliente").val())
+    let id = parseInt($("#txtIdTipoCliente").val());
+    modelo["id"] = id == 0 ? null : id
     modelo["nombre"] = $("#txtNombre").val()
     modelo["descripcion"] = $("#txtDescripcion").val()
 
@@ -434,10 +435,14 @@ $("#btnGuardarTipoCliente").click(function () {
     $("#modalData").find("div.modal-content").LoadingOverlay("show");
 
     //creando un recurso 
-    if (modelo.id == 0) {
+    if (modelo.id == 0 || modelo.id == null) {
+        const formDataCreated = new FormData;
+        formDataCreated.append("Id", modelo.id);
+        formDataCreated.append("Nombre", modelo.nombre);
+        formDataCreated.append("Descripcion", modelo.descripcion);
         fetch("/Administracion/CreateTipoCliente", {
             method: "POST",
-            body: formData
+            body: formDataCreated
         }).then(response => {
 
             $("#modalData").find("div.modal-content").LoadingOverlay("hide");

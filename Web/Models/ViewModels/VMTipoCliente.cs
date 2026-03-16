@@ -8,6 +8,6 @@ namespace Web.Models.ViewModels
         public string Nombre { get; set; }
         public string Descripcion { get; set; }
 
-        public ICollection<Cliente> Clientes { get; set; }
+        //public ICollection<VMCliente> Clientes { get; set; }
     }
 }

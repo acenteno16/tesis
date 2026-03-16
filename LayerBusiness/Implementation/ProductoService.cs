@@ -1,6 +1,7 @@
 ﻿using LayerBusiness.Interface;
 using LayerDataBase.Interface;
 using LayerEntity;
+using LayerEntity.Enum;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -9,19 +10,27 @@ namespace LayerBusiness.Implementation;
 public class ProductoService : IProductoService
 {
     private readonly IGenericRepository<Producto> _repositoryProducto;
-    private readonly IFireBaseService _fireBaseService;
+    private readonly Dictionary<TypeStorage, IProviderStorage> _providerStorage;
+    private readonly IUtilitiesService _utilitiesService;
 
-    public ProductoService(IGenericRepository<Producto> repositoryProducto, IFireBaseService fireBaseService)
+
+    public ProductoService
+    (
+        IGenericRepository<Producto> repositoryProducto,
+        IEnumerable<IProviderStorage> providerStorage,
+        IUtilitiesService UtilitiesService
+    )
+
     {
         _repositoryProducto = repositoryProducto;
-        _fireBaseService = fireBaseService;
-       
+        _providerStorage = providerStorage.ToDictionary(provider => provider.TypeStorage, provider => provider);
+        _utilitiesService = UtilitiesService;
     }
 
     public async Task<List<Producto>> ListProduct()
     {
         IQueryable<Producto> query = await _repositoryProducto.Consult();
-        return query.Include(c=>c.IdCategoriaNavigation).ToList();
+        return query.Include(c => c.IdCategoriaNavigation).ToList();
     }
 
 
@@ -32,26 +41,28 @@ public class ProductoService : IProductoService
 
         if (producto_existe != null)
         {
-                throw new TaskCanceledException("El producto ya existe");
+            throw new TaskCanceledException("El producto ya existe");
         }
         try
         {
             entityProduct.NombreImagen = namePhoto;
             if (photo != null)
             {
-                    string responsePhoto = await _fireBaseService.LoadStorage(photo, "carpeta_producto", namePhoto);
-                    entityProduct.UrlImagen = responsePhoto;
+                TypeStorage typeStorage = await _utilitiesService.GetStorageType();
+                var servicesStorage = _providerStorage[typeStorage];
+                string responsePhoto = await servicesStorage.LoadStorage(photo, "carpeta_producto", namePhoto);
+                entityProduct.UrlImagen = responsePhoto;
             }
 
-            Producto producto_creado=await _repositoryProducto.Create(entityProduct);
+            Producto producto_creado = await _repositoryProducto.Create(entityProduct);
 
             if (producto_creado.IdProducto == 0)
             {
                 throw new TaskCanceledException("No se pudo crear el producto");
             }
 
-            IQueryable<Producto> query = await _repositoryProducto.Consult(p=>p.IdProducto==producto_creado.IdProducto);
-            producto_creado= query.Include(c=>c.IdCategoriaNavigation).First();
+            IQueryable<Producto> query = await _repositoryProducto.Consult(p => p.IdProducto == producto_creado.IdProducto);
+            producto_creado = query.Include(c => c.IdCategoriaNavigation).First();
             return producto_creado;
         }
         catch
@@ -85,12 +96,14 @@ public class ProductoService : IProductoService
 
             if (producto_a_editar.NombreImagen == "")
             {
-                producto_a_editar.NombreImagen =namePhoto;
+                producto_a_editar.NombreImagen = namePhoto;
             }
 
             if (photo != null)
             {
-                string responsePhoto = await _fireBaseService.LoadStorage(photo, "carpeta_producto", producto_a_editar.NombreImagen);
+                TypeStorage typeStorage = await _utilitiesService.GetStorageType();
+                var servicesStorage = _providerStorage[typeStorage];
+                string responsePhoto = await servicesStorage.LoadStorage(photo, "carpeta_producto", producto_a_editar.NombreImagen);
                 entityProduct.UrlImagen = responsePhoto;
             }
 
@@ -101,7 +114,7 @@ public class ProductoService : IProductoService
                 throw new TaskCanceledException("No se pudo editar el producto");
             }
 
-            Producto producto_actualizado= queryProducto.Include(c=>c.IdCategoriaNavigation).First();
+            Producto producto_actualizado = queryProducto.Include(c => c.IdCategoriaNavigation).First();
             return producto_actualizado;
         }
         catch
@@ -114,8 +127,8 @@ public class ProductoService : IProductoService
     {
         try
         {
-            Producto producto_econtrado= await _repositoryProducto.Get(p=>p.IdProducto==idProducto);
-            if (producto_econtrado==null)
+            Producto producto_econtrado = await _repositoryProducto.Get(p => p.IdProducto == idProducto);
+            if (producto_econtrado == null)
             {
                 throw new TaskCanceledException("El producto no existe");
             }
@@ -123,7 +136,9 @@ public class ProductoService : IProductoService
             bool respuesta = await _repositoryProducto.Delete(producto_econtrado);
             if (respuesta)
             {
-                await _fireBaseService.DeleteStorage("carpeta_producto", nombreImagen);
+                TypeStorage typeStorage = await _utilitiesService.GetStorageType();
+                var servicesStorage = _providerStorage[typeStorage];
+                await servicesStorage.DeleteStorage("carpeta_producto", nombreImagen);
             }
             return true;
         }
@@ -131,5 +146,5 @@ public class ProductoService : IProductoService
         {
             throw;
         }
-    }  
+    }
 }

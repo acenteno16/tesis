@@ -288,8 +288,12 @@ public class AdministracionController : Controller
                 nombreLogo = string.Concat(nombre_en_codigo, extension);
                 logoStream = logo.OpenReadStream();
             }
-            Negocio negocio_editado = await _negocioService.SaveChanges(_mapper.Map<Negocio>(vmNegocio), logoStream, nombreLogo);
-            vmNegocio = _mapper.Map<VMNegocio>(negocio_editado);
+            var negocio_editado = await _negocioService.SaveChanges(_mapper.Map<Negocio>(vmNegocio), logoStream, nombreLogo);
+            vmNegocio = _mapper.Map<VMNegocio>(negocio_editado.Item1);
+            bool isStorageLocal = negocio_editado.Item2;
+            if (isStorageLocal) { 
+                vmNegocio.UrlLogo = $"{this.Request.Scheme}://{this.Request.Host}/{vmNegocio.UrlLogo}";
+            }
             gResponse.Estado = true;
             gResponse.objeto = vmNegocio;
         }

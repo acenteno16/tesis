@@ -51,6 +51,43 @@ namespace LayerDataBase.Migrations
                         .HasName("PK__Categori__8A3D240C5315657F");
 
                     b.ToTable("Categoria");
+
+                    b.HasData(
+                        new
+                        {
+                            IdCategoria = 1,
+                            Descripcion = "Computadoras",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 349, DateTimeKind.Local).AddTicks(1193)
+                        },
+                        new
+                        {
+                            IdCategoria = 2,
+                            Descripcion = "Laptops",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 349, DateTimeKind.Local).AddTicks(1208)
+                        },
+                        new
+                        {
+                            IdCategoria = 3,
+                            Descripcion = "Teclados",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 349, DateTimeKind.Local).AddTicks(1210)
+                        },
+                        new
+                        {
+                            IdCategoria = 4,
+                            Descripcion = "Monitores",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 349, DateTimeKind.Local).AddTicks(1212)
+                        },
+                        new
+                        {
+                            IdCategoria = 5,
+                            Descripcion = "Microfonos",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 349, DateTimeKind.Local).AddTicks(1214)
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.Cliente", b =>
@@ -126,6 +163,12 @@ namespace LayerDataBase.Migrations
 
             modelBuilder.Entity("LayerEntity.Configuracion", b =>
                 {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<string>("Propiedad")
                         .HasMaxLength(50)
                         .IsUnicode(false)
@@ -144,7 +187,95 @@ namespace LayerDataBase.Migrations
                         .HasColumnType("varchar(60)")
                         .HasColumnName("valor");
 
-                    b.ToTable("Configuracion", (string)null);
+                    b.HasKey("Id");
+
+                    b.ToTable("Configuracion");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Propiedad = "email",
+                            Recurso = "FireBase_Storage",
+                            Valor = "compustoregranada@gmail.com"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Propiedad = "clave",
+                            Recurso = "FireBase_Storage",
+                            Valor = "Test123"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Propiedad = "ruta",
+                            Recurso = "FireBase_Storage",
+                            Valor = "sistemadeventasweb.firebasestorage.app"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Propiedad = "api_key",
+                            Recurso = "FireBase_Storage",
+                            Valor = "Test123"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Propiedad = "carpeta_usuario",
+                            Recurso = "FireBase_Storage",
+                            Valor = "IMAGENES_USUARIO"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Propiedad = "carpeta_producto",
+                            Recurso = "FireBase_Storage",
+                            Valor = "IMAGENES_PRODUCTO"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Propiedad = "carpeta_logo",
+                            Recurso = "FireBase_Storage",
+                            Valor = "IMAGENES_LOGO"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Propiedad = "correo",
+                            Recurso = "Servicio_Correo",
+                            Valor = "cesarcerdacomputer@gmail.com"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Propiedad = "clave",
+                            Recurso = "Servicio_Correo",
+                            Valor = "Test123"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Propiedad = "alias",
+                            Recurso = "Servicio_Correo",
+                            Valor = "SistemaWebVentas.com"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Propiedad = "host",
+                            Recurso = "Servicio_Correo",
+                            Valor = "smtp.gmail.com"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Propiedad = "puerto",
+                            Recurso = "Servicio_Correo",
+                            Valor = "587"
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.DetalleVenta", b =>
@@ -257,6 +388,157 @@ namespace LayerDataBase.Migrations
                     b.HasIndex("IdMenuPadre");
 
                     b.ToTable("Menu", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdMenu = 1,
+                            Controlador = "DashBoard",
+                            Descripcion = "DashBoard",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5523),
+                            Icono = "fas fa-fw fa-tachometer-alt",
+                            IdMenuPadre = 1,
+                            PaginaAccion = "Index"
+                        },
+                        new
+                        {
+                            IdMenu = 2,
+                            Descripcion = "Administración",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5539),
+                            Icono = "fas fa-fw fa-cog",
+                            IdMenuPadre = 2
+                        },
+                        new
+                        {
+                            IdMenu = 3,
+                            Descripcion = "Inventario",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5542),
+                            Icono = "fas fa-fw fa-clipboard-list",
+                            IdMenuPadre = 3
+                        },
+                        new
+                        {
+                            IdMenu = 4,
+                            Descripcion = "Ventas",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5544),
+                            Icono = "fas fa-fw fa-tags",
+                            IdMenuPadre = 4
+                        },
+                        new
+                        {
+                            IdMenu = 5,
+                            Descripcion = "Reportes",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5546),
+                            Icono = "fas fa-fw fa-chart-area",
+                            IdMenuPadre = 5
+                        },
+                        new
+                        {
+                            IdMenu = 6,
+                            Controlador = "Administracion",
+                            Descripcion = "Usuarios",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5548),
+                            IdMenuPadre = 2,
+                            PaginaAccion = "Usuarios"
+                        },
+                        new
+                        {
+                            IdMenu = 7,
+                            Controlador = "Administracion",
+                            Descripcion = "Negocio",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5551),
+                            IdMenuPadre = 2,
+                            PaginaAccion = "Negocio"
+                        },
+                        new
+                        {
+                            IdMenu = 8,
+                            Controlador = "Inventario",
+                            Descripcion = "Categorias",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5553),
+                            IdMenuPadre = 3,
+                            PaginaAccion = "Categorias"
+                        },
+                        new
+                        {
+                            IdMenu = 9,
+                            Controlador = "Inventario",
+                            Descripcion = "Productos",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5555),
+                            IdMenuPadre = 3,
+                            PaginaAccion = "Productos"
+                        },
+                        new
+                        {
+                            IdMenu = 10,
+                            Controlador = "Venta",
+                            Descripcion = "Nueva Venta",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5558),
+                            IdMenuPadre = 4,
+                            PaginaAccion = "NuevaVenta"
+                        },
+                        new
+                        {
+                            IdMenu = 11,
+                            Controlador = "Venta",
+                            Descripcion = "Historial Venta",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5560),
+                            IdMenuPadre = 4,
+                            PaginaAccion = "HistorialVenta"
+                        },
+                        new
+                        {
+                            IdMenu = 12,
+                            Controlador = "Reporte",
+                            Descripcion = "Reporte de Ventas",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5562),
+                            IdMenuPadre = 5,
+                            PaginaAccion = "ReporteVentas"
+                        },
+                        new
+                        {
+                            IdMenu = 13,
+                            Controlador = "Clientes",
+                            Descripcion = "Clientes",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5564),
+                            Icono = "fa fa-user",
+                            IdMenuPadre = 13,
+                            PaginaAccion = "Index"
+                        },
+                        new
+                        {
+                            IdMenu = 14,
+                            Controlador = "Administracion",
+                            Descripcion = "Tipo de clientes",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5566),
+                            Icono = "fa fa-users",
+                            IdMenuPadre = 2,
+                            PaginaAccion = "TipoCliente"
+                        },
+                        new
+                        {
+                            IdMenu = 15,
+                            Descripcion = "Cotización",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(5568),
+                            Icono = "fa fa-money",
+                            IdMenuPadre = 15,
+                            PaginaAccion = "Index"
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.Negocio", b =>
@@ -321,6 +603,18 @@ namespace LayerDataBase.Migrations
                         .HasName("PK__Negocio__70E1E1072F7B6167");
 
                     b.ToTable("Negocio", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdNegocio = 1,
+                            Correo = "compuStore@gmail.com",
+                            Direccion = "Frente a Farmacia Praga",
+                            NumeroDocumento = "J7890K78",
+                            PorcentajeImpuesto = 15m,
+                            SimboloMoneda = "C$",
+                            Telefono = "89842228"
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.NumeroCorrelativo", b =>
@@ -354,6 +648,16 @@ namespace LayerDataBase.Migrations
                         .HasName("PK__NumeroCo__25FB547E1807A290");
 
                     b.ToTable("NumeroCorrelativo", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdNumeroCorrelativo = 1,
+                            CantidadDigitos = 6,
+                            FechaActualizacion = new DateTime(2026, 3, 16, 0, 14, 5, 351, DateTimeKind.Local).AddTicks(8862),
+                            Gestion = "Venta",
+                            UltimoNumero = 7
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.Producto", b =>
@@ -423,6 +727,44 @@ namespace LayerDataBase.Migrations
                     b.HasIndex("IdCategoria");
 
                     b.ToTable("Producto", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdProducto = 1,
+                            CodigoBarra = "505050",
+                            Descripcion = "Teclado Semi Mecanico Gamer Shiva K12",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 352, DateTimeKind.Local).AddTicks(5987),
+                            IdCategoria = 3,
+                            Marca = "REDRAGON",
+                            Precio = 750.00m,
+                            Stock = 10
+                        },
+                        new
+                        {
+                            IdProducto = 2,
+                            CodigoBarra = "101010",
+                            Descripcion = "Computadora PC Core I5",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 352, DateTimeKind.Local).AddTicks(5995),
+                            IdCategoria = 1,
+                            Marca = "HALion",
+                            Precio = 200.00m,
+                            Stock = 15
+                        },
+                        new
+                        {
+                            IdProducto = 3,
+                            CodigoBarra = "707070",
+                            Descripcion = "Monitor Mon Gamer de 32. 165HZ",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 352, DateTimeKind.Local).AddTicks(5999),
+                            IdCategoria = 4,
+                            Marca = "SAMSUNG",
+                            Precio = 100.00m,
+                            Stock = 25
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.Rol", b =>
@@ -454,6 +796,29 @@ namespace LayerDataBase.Migrations
                         .HasName("PK__Rol__3C872F768EC5E4DD");
 
                     b.ToTable("Rol", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdRol = 1,
+                            Descripcion = "Administrador",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 353, DateTimeKind.Local).AddTicks(5566)
+                        },
+                        new
+                        {
+                            IdRol = 2,
+                            Descripcion = "Vendedor",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 353, DateTimeKind.Local).AddTicks(5572)
+                        },
+                        new
+                        {
+                            IdRol = 3,
+                            Descripcion = "Supervisor",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 353, DateTimeKind.Local).AddTicks(5575)
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.RolMenu", b =>
@@ -491,6 +856,144 @@ namespace LayerDataBase.Migrations
                     b.HasIndex("IdRol");
 
                     b.ToTable("RolMenu", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdRolMenu = 1,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4885),
+                            IdMenu = 1,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 2,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4891),
+                            IdMenu = 6,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 3,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4893),
+                            IdMenu = 7,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 4,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4894),
+                            IdMenu = 8,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 5,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4897),
+                            IdMenu = 9,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 6,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4899),
+                            IdMenu = 10,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 7,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4900),
+                            IdMenu = 11,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 8,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4902),
+                            IdMenu = 12,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 9,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4904),
+                            IdMenu = 10,
+                            IdRol = 2
+                        },
+                        new
+                        {
+                            IdRolMenu = 10,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4905),
+                            IdMenu = 11,
+                            IdRol = 2
+                        },
+                        new
+                        {
+                            IdRolMenu = 11,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4907),
+                            IdMenu = 8,
+                            IdRol = 3
+                        },
+                        new
+                        {
+                            IdRolMenu = 12,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4908),
+                            IdMenu = 9,
+                            IdRol = 3
+                        },
+                        new
+                        {
+                            IdRolMenu = 13,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4910),
+                            IdMenu = 10,
+                            IdRol = 3
+                        },
+                        new
+                        {
+                            IdRolMenu = 14,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4911),
+                            IdMenu = 11,
+                            IdRol = 3
+                        },
+                        new
+                        {
+                            IdRolMenu = 15,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4913),
+                            IdMenu = 13,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 16,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4914),
+                            IdMenu = 14,
+                            IdRol = 1
+                        },
+                        new
+                        {
+                            IdRolMenu = 17,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 354, DateTimeKind.Local).AddTicks(4950),
+                            IdMenu = 15,
+                            IdRol = 1
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.TipoCliente", b =>
@@ -548,6 +1051,22 @@ namespace LayerDataBase.Migrations
                         .HasName("PK__TipoDocu__A9D59AEECE765DB5");
 
                     b.ToTable("TipoDocumentoVenta");
+
+                    b.HasData(
+                        new
+                        {
+                            IdTipoDocumentoVenta = 1,
+                            Descripcion = "Boleta",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 355, DateTimeKind.Local).AddTicks(1421)
+                        },
+                        new
+                        {
+                            IdTipoDocumentoVenta = 2,
+                            Descripcion = "Factura",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 355, DateTimeKind.Local).AddTicks(1427)
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.Usuario", b =>
@@ -615,6 +1134,34 @@ namespace LayerDataBase.Migrations
                     b.HasIndex("IdRol");
 
                     b.ToTable("Usuario", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IdUsuario = 1,
+                            Clave = "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+                            Correo = "cesarcerdapercussion07@gmail.com",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 356, DateTimeKind.Local).AddTicks(2105),
+                            IdRol = 1,
+                            Nombre = "Cesar Cerda",
+                            NombreFoto = "ea5cd4eb7c3847f88dbdbb2cc05fb22a.JPG",
+                            Telefono = "78216684",
+                            UrlFoto = "https://firebasestorage.googleapis.com/v0/b/sistemadeventasweb.firebasestorage.app/o/IMAGENES_USUARIO%2Fea5cd4eb7c3847f88dbdbb2cc05fb22a.JPG?alt=media&token=7cc20316-7f75-4d7c-87f8-198912919c76"
+                        },
+                        new
+                        {
+                            IdUsuario = 2,
+                            Clave = "e3305d67b4a28bdb1f4a5d3c3b1e31c90dc8967bd0f3018b5577062152eba57d",
+                            Correo = "edwin.noviembre.0306@gmail.com",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 3, 16, 0, 14, 5, 356, DateTimeKind.Local).AddTicks(2113),
+                            IdRol = 1,
+                            Nombre = "Pedro Cuadra",
+                            NombreFoto = "ea5cd4eb7c3847f88dbdbb2cc05fb22a.JPG",
+                            Telefono = "78216684",
+                            UrlFoto = "https://firebasestorage.googleapis.com/v0/b/sistemadeventasweb.firebasestorage.app/o/IMAGENES_USUARIO%2Fea5cd4eb7c3847f88dbdbb2cc05fb22a.JPG?alt=media&token=7cc20316-7f75-4d7c-87f8-198912919c76"
+                        });
                 });
 
             modelBuilder.Entity("LayerEntity.Venta", b =>
@@ -637,6 +1184,9 @@ namespace LayerDataBase.Migrations
                         .HasColumnType("datetime")
                         .HasColumnName("fechaRegistro")
                         .HasDefaultValueSql("(getdate())");
+
+                    b.Property<int?>("IdCliente")
+                        .HasColumnType("int");
 
                     b.Property<int?>("IdTipoDocumentoVenta")
                         .HasColumnType("int")
@@ -671,6 +1221,8 @@ namespace LayerDataBase.Migrations
 
                     b.HasKey("IdVenta")
                         .HasName("PK__Venta__077D5614CB3857FC");
+
+                    b.HasIndex("IdCliente");
 
                     b.HasIndex("IdTipoDocumentoVenta");
 
@@ -756,6 +1308,11 @@ namespace LayerDataBase.Migrations
 
             modelBuilder.Entity("LayerEntity.Venta", b =>
                 {
+                    b.HasOne("LayerEntity.Cliente", "ClienteNavigation")
+                        .WithMany("Venta")
+                        .HasForeignKey("IdCliente")
+                        .HasConstraintName("FK__Venta__idCliente__4EACB4E5");
+
                     b.HasOne("LayerEntity.TipoDocumentoVenta", "IdTipoDocumentoVentaNavigation")
                         .WithMany("Venta")
                         .HasForeignKey("IdTipoDocumentoVenta")
@@ -766,6 +1323,8 @@ namespace LayerDataBase.Migrations
                         .HasForeignKey("IdUsuario")
                         .HasConstraintName("FK__Venta__idUsuario__403A8C7D");
 
+                    b.Navigation("ClienteNavigation");
+
                     b.Navigation("IdTipoDocumentoVentaNavigation");
 
                     b.Navigation("IdUsuarioNavigation");
@@ -774,6 +1333,11 @@ namespace LayerDataBase.Migrations
             modelBuilder.Entity("LayerEntity.Categoria", b =>
                 {
                     b.Navigation("Productos");
+                });
+
+            modelBuilder.Entity("LayerEntity.Cliente", b =>
+                {
+                    b.Navigation("Venta");
                 });
 
             modelBuilder.Entity("LayerEntity.Menu", b =>

@@ -29,7 +29,9 @@ public static class Dependency
 
         services.AddScoped<ICorreoService, CorreoService>();
 
-        services.AddScoped<IFireBaseService, FireBaseService>();
+        services.AddScoped<IProviderStorage, FireBaseService>();
+
+        services.AddScoped<IProviderStorage, LocalStorageService>();
 
         services.AddScoped<IUtilitiesService, UtilitiesService>();
 

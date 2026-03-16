@@ -1,4 +1,5 @@
-﻿using LayerBusiness.Interface;
+﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using LayerBusiness.Interface;
 using LayerDataBase.Interface;
 using LayerEntity;
 using System;
@@ -49,6 +50,12 @@ namespace LayerBusiness.Implementation
         public async Task<TipoCliente> ObtenerTipoCliente(int id)
         {
             var response = await _tipoClienteRepository.Consult(c => c.Id == id);
+            return response.FirstOrDefault();
+        }
+
+        public async Task<TipoCliente> ObtenerTipoClientePorNombre(string nombre)
+        {
+            var response = await _tipoClienteRepository.Consult(c => c.Nombre.Equals(nombre));
             return response.FirstOrDefault();
         }
     }

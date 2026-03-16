@@ -13,6 +13,7 @@ public partial class Venta
 
     public int? IdUsuario { get; set; }
 
+    public int? IdCliente { get; set; }
     public string? DocumentoCliente { get; set; }
 
     public string? NombreCliente { get; set; }
@@ -28,6 +29,8 @@ public partial class Venta
     public virtual ICollection<DetalleVenta> DetalleVenta { get; set; } = new List<DetalleVenta>();
 
     public virtual TipoDocumentoVenta? IdTipoDocumentoVentaNavigation { get; set; }
+    
+    public virtual Cliente? ClienteNavigation { get; set; }
 
     public virtual Usuario? IdUsuarioNavigation { get; set; }
 }

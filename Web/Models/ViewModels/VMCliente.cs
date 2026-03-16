@@ -11,9 +11,8 @@ namespace Web.Models.ViewModels
         public string Correo { get; set; }
         public string? Telefono { get; set; }
         public string? Direccion { get; set; }
-        public DateTime FechaRegistro { get; set; }
+        public DateTime? FechaRegistro { get; set; }
         public bool Activo { get; set; }
-        public int IdTipoCliente { get; set; }
         public string TipoCliente { get; set; }
     }
 }

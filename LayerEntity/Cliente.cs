@@ -20,5 +20,6 @@ namespace LayerEntity
         public bool Activo { get; set; }
         public int IdTipoCliente { get; set; }
         public TipoCliente TipoCliente { get; set; }
+        public virtual ICollection<Venta> Venta { get; set; } = new List<Venta>();
     }
 }

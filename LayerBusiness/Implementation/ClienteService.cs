@@ -45,9 +45,12 @@ namespace LayerBusiness.Implementation
             return !response ? false : true;
         }
 
-        public async Task<Cliente> GuardarCliente(Cliente tipoCliente)
+        public async Task<Cliente> GuardarCliente(Cliente cliente)
         {
-            var response = await _clienteRepository.Create(tipoCliente);
+            cliente.FechaRegistro = DateTime.Now;
+            var searchTipoCliente = await _tipoClienteRepository.Get(t => t.Nombre.Equals(cliente.TipoCliente.Nombre));
+            cliente.TipoCliente = searchTipoCliente != null ? searchTipoCliente : new TipoCliente();
+            var response = await _clienteRepository.Create(cliente);
             return response != null ? response : null;
         }
 
@@ -75,7 +78,8 @@ namespace LayerBusiness.Implementation
                         IdTipoCliente = cliente.IdTipoCliente,
                         TipoCliente = tipoCliente
                     }
-                );
+                )
+                .Where(c=> c.Activo);
 
             return response.ToList();
         }
@@ -84,6 +88,15 @@ namespace LayerBusiness.Implementation
         {
             var response = await _clienteRepository.Consult(c => c.Id == id);
             return response.FirstOrDefault();
+        }
+
+        public async Task<List<Cliente>> ObtenerClientePorNombre(string nombre)
+        {
+            var response = await _clienteRepository.Consult(c => 
+                c.Activo &&
+                string.Concat(c.Nombre, c.Documento).Contains(nombre)
+            );
+            return response.ToList();
         }
     }
 }

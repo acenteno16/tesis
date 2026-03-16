@@ -18,7 +18,7 @@ public partial class VentaContext : DbContext
 
     public virtual DbSet<Categoria> Categoria { get; set; }
 
-    public virtual DbSet<Configuracion> Configuracions { get; set; }
+    public virtual DbSet<Configuracion> Configuracion { get; set; }
 
     public virtual DbSet<DetalleVenta> DetalleVenta { get; set; }
 
@@ -237,6 +237,10 @@ public partial class VentaContext : DbContext
                 .HasMaxLength(500)
                 .IsUnicode(false)
                 .HasColumnName("urlLogo");
+
+            entity.HasData(
+                new Negocio { IdNegocio = 1, NumeroDocumento = "J7890K78", Nombre = null, Correo = "compuStore@gmail.com", Direccion = "Frente a Farmacia Praga", Telefono = "89842228", PorcentajeImpuesto = 15, SimboloMoneda = "C$" }
+            );
         });
 
         modelBuilder.Entity<NumeroCorrelativo>(entity =>
@@ -484,6 +488,10 @@ public partial class VentaContext : DbContext
             entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.Venta)
                 .HasForeignKey(d => d.IdUsuario)
                 .HasConstraintName("FK__Venta__idUsuario__403A8C7D");
+            
+            entity.HasOne(d => d.ClienteNavigation).WithMany(p => p.Venta)
+                .HasForeignKey(d=>d.IdCliente)
+                .HasConstraintName("FK__Venta__idCliente__4EACB4E5");
         });
 
         modelBuilder.Entity<TipoCliente>(entity =>

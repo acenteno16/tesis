@@ -66,9 +66,10 @@ public class VentaRepository : GenericRepository<Venta>, IVentaRepository
         //reporte de venta por rango de fecha
         List<DetalleVenta> listaResumen = await _dbVentaContext.DetalleVenta
             .Include(v => v.IdVentaNavigation).ThenInclude(u => u.IdUsuarioNavigation)
-            .Include(v => v.IdVentaNavigation).ThenInclude(tdv => tdv.IdTipoDocumentoVentaNavigation).
-            Include(dv => dv.IdProductoNavigation).
-            Where(dv => dv.IdVentaNavigation.FechaRegistro.Value.Date >= fechaInicio.Date && dv.IdVentaNavigation.FechaRegistro.Value.Date <= fechaFin.Date).
+            .Include(v => v.IdVentaNavigation).ThenInclude(tdv => tdv.IdTipoDocumentoVentaNavigation)
+            .Include(dv => dv.IdProductoNavigation)
+            .Include(c => c.IdVentaNavigation).ThenInclude(c => c.ClienteNavigation)
+            .Where(dv => dv.IdVentaNavigation.FechaRegistro.Value.Date >= fechaInicio.Date && dv.IdVentaNavigation.FechaRegistro.Value.Date <= fechaFin.Date).
             ToListAsync();
 
         return listaResumen;

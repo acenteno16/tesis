@@ -3,6 +3,7 @@ using Firebase.Storage;
 using LayerBusiness.Interface;
 using LayerDataBase.Interface;
 using LayerEntity;
+using LayerEntity.Enum;
 
 
 
@@ -10,16 +11,18 @@ using LayerEntity;
 namespace LayerBusiness.Implementation;
 
 
-public class FireBaseService:IFireBaseService
+public class FireBaseService: IProviderStorage
 {
 
     private readonly IGenericRepository<Configuracion> _repository;
+
 
     public FireBaseService(IGenericRepository<Configuracion> repository)
     {
         _repository = repository;
     }
 
+    public TypeStorage TypeStorage => TypeStorage.FireBase;
     public async Task<string> LoadStorage(Stream streamFile, string destinationFolder, string fileName)
     {
 
@@ -55,7 +58,6 @@ public class FireBaseService:IFireBaseService
         }
         return urlImage;
     }
-
     public async Task<bool> DeleteStorage(string destinationFolder, string fileName)
     {
         IQueryable<Configuracion> query = await _repository.Consult(c => c.Recurso.Equals("FireBase_Storage"));
