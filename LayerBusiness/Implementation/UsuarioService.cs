@@ -1,10 +1,10 @@
-﻿using System.Text;
-using LayerBusiness.Interface;
+﻿using LayerBusiness.Interface;
+using LayerDataBase.Interface;
+using LayerEntity;
+using LayerEntity.Enum;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
-using LayerEntity;
-
-using LayerDataBase.Interface;
+using System.Text;
 
 namespace LayerBusiness.Implementation;
 
@@ -12,17 +12,21 @@ public class UsuarioService : IUsuarioService
 {
 
     private readonly IGenericRepository<Usuario> _repository;//configurando la clase generica para usarse con usuario y conexion a base de datos
-    private readonly IFireBaseService _fireBaseService;//servicio de firebase
     private readonly IUtilitiesService _utilitiesService;//Servicio de utilidades para el hash de claves y generacion
     private readonly ICorreoService _correoService;//servicio de envio de correo al crear un usuario o recuperar clave 
+    private readonly Dictionary<TypeStorage, IProviderStorage> _providerStorage;
 
-    public UsuarioService(IGenericRepository<Usuario> repository, IFireBaseService fireBaseService,
-        IUtilitiesService utilitiesService, ICorreoService correoService)
+    public UsuarioService(
+        IGenericRepository<Usuario> repository,
+        IEnumerable<IProviderStorage> providerStorage,
+        IUtilitiesService utilitiesService, 
+        ICorreoService correoService
+    )
     {
         _repository = repository;
-        _fireBaseService = fireBaseService;
         _utilitiesService = utilitiesService;
         _correoService = correoService;
+        _providerStorage = providerStorage.ToDictionary(provider => provider.TypeStorage, provider => provider);
     }
 
     public async Task<List<Usuario>> List()
@@ -46,11 +50,13 @@ public class UsuarioService : IUsuarioService
             entityUser.Clave = _utilitiesService.ConvertSha256(passGenerate);
             entityUser.NombreFoto=namePhoto;
 
-            //if (photo != null)//si se pasa la foto
-            //{
-            //    string urlFoto = await _fireBaseService.LoadStorage(photo, "carpeta_usuario", namePhoto);
-            //    entityUser.UrlFoto=urlFoto;
-            //}
+            if (photo != null)//si se pasa la foto
+            {
+                TypeStorage typeStorage = await _utilitiesService.GetStorageType();
+                var servicesStorage = _providerStorage[typeStorage];
+                string responsePhoto = await servicesStorage.LoadStorage(photo, "carpeta_usuario", namePhoto);
+                entityUser.UrlFoto = responsePhoto;
+            }
 
             Usuario usuarioCreate= await _repository.Create(entityUser);
 
@@ -131,11 +137,13 @@ public class UsuarioService : IUsuarioService
             {
                 usuario_Editar.NombreFoto = namePhoto;
             }
-            //if (photo != null)
-            //{
-            //    string url = await _fireBaseService.LoadStorage(photo, "carpeta_usuario", usuario_Editar.NombreFoto);
-            //    usuario_Editar.UrlFoto = url;
-            //}
+            if (photo != null)
+            {
+                TypeStorage typeStorage = await _utilitiesService.GetStorageType();
+                var servicesStorage = _providerStorage[typeStorage];
+                string responsePhoto = await servicesStorage.LoadStorage(photo, "carpeta_usuario", namePhoto);
+                usuario_Editar.UrlFoto = responsePhoto;
+            }
 
             bool respuesta = await _repository.Update(usuario_Editar);
 

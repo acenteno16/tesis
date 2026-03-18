@@ -16,17 +16,23 @@ public class AdministracionController : Controller
     private readonly IUsuarioService _usuarioService; 
     private readonly IMapper _mapper;
     private readonly IRoleService _roleService;
+    private readonly ITipoClienteService _tipoClienteService;
 
     private readonly INegocioService _negocioService;
 
-    public AdministracionController(IUsuarioService usuarioService, IMapper mapper, IRoleService roleService,INegocioService negocioService)
+    public AdministracionController(
+        IUsuarioService usuarioService, 
+        IMapper mapper, 
+        IRoleService roleService,
+        INegocioService negocioService,
+        ITipoClienteService tipoClienteService
+    )
     {
-        
         _usuarioService = usuarioService;
         _mapper=mapper;
         _roleService=roleService;
-
         _negocioService=negocioService;
+        _tipoClienteService= tipoClienteService;
     }
 
 
@@ -282,8 +288,12 @@ public class AdministracionController : Controller
                 nombreLogo = string.Concat(nombre_en_codigo, extension);
                 logoStream = logo.OpenReadStream();
             }
-            Negocio negocio_editado = await _negocioService.SaveChanges(_mapper.Map<Negocio>(vmNegocio), logoStream, nombreLogo);
-            vmNegocio = _mapper.Map<VMNegocio>(negocio_editado);
+            var negocio_editado = await _negocioService.SaveChanges(_mapper.Map<Negocio>(vmNegocio), logoStream, nombreLogo);
+            vmNegocio = _mapper.Map<VMNegocio>(negocio_editado.Item1);
+            bool isStorageLocal = negocio_editado.Item2;
+            if (isStorageLocal) { 
+                vmNegocio.UrlLogo = $"{this.Request.Scheme}://{this.Request.Host}/{vmNegocio.UrlLogo}";
+            }
             gResponse.Estado = true;
             gResponse.objeto = vmNegocio;
         }
@@ -295,4 +305,93 @@ public class AdministracionController : Controller
         return StatusCode(StatusCodes.Status200OK, gResponse);
     }
     #endregion
+
+    #region TipoCliente
+    public IActionResult TipoCliente()
+    { 
+        return View();
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ListTipoCliente()
+    {
+        List<VMTipoCliente> vmListTipoCliente = _mapper.Map<List<VMTipoCliente>>(await _tipoClienteService.ListarTipoCliente());//convietriendo la lista de roles a VM
+        return StatusCode(StatusCodes.Status200OK, new { data = vmListTipoCliente });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateTipoCliente([FromForm] VMTipoCliente modelo)
+    {
+        GenericResponse<VMTipoCliente> gResponse = new GenericResponse<VMTipoCliente>();
+        try
+        {
+            TipoCliente tipoCliente_creado = await _tipoClienteService.GuardarTipoCliente(_mapper.Map<TipoCliente>(modelo));
+            VMTipoCliente vmTipoCliente = _mapper.Map<VMTipoCliente>(tipoCliente_creado);
+            gResponse.Estado = true;
+            gResponse.objeto = vmTipoCliente;
+        }
+        catch (Exception ex)
+        {
+            gResponse.Estado = false;
+            gResponse.Mensaje = ex.Message;
+        }
+        return StatusCode(StatusCodes.Status200OK, gResponse);
+    }
+    
+    [HttpPut]
+    public async Task<IActionResult> UpdateTipoCliente([FromForm] string modelo)
+    {
+        GenericResponse<VMTipoCliente> gResponse = new GenericResponse<VMTipoCliente>();
+        try
+        {
+
+            VMTipoCliente? tipoCliente = JsonConvert.DeserializeObject<VMTipoCliente>(modelo);
+            if (tipoCliente.Id <= 0)
+            {
+                gResponse.Estado = false;
+                gResponse.Mensaje = "El id del tipo cliente es requerido";
+                return StatusCode(StatusCodes.Status400BadRequest, gResponse);
+            }
+
+            var tipoCliente_encontrado = await _tipoClienteService.ObtenerTipoCliente(tipoCliente.Id);
+            tipoCliente_encontrado.Nombre = tipoCliente.Nombre;
+            tipoCliente_encontrado.Descripcion = tipoCliente.Descripcion;
+            var response  = await _tipoClienteService.EditarTipoCliente(tipoCliente_encontrado);
+            if(!response)
+            {
+                gResponse.Estado = false;
+                gResponse.Mensaje = "No se pudo editar el tipo cliente";
+                return StatusCode(StatusCodes.Status500InternalServerError, gResponse);
+            }
+
+            tipoCliente = _mapper.Map<VMTipoCliente>(tipoCliente_encontrado);
+            gResponse.Estado = true;
+            gResponse.objeto = tipoCliente;
+        }
+        catch (Exception ex)
+        {
+            gResponse.Estado = false;
+            gResponse.Mensaje = ex.Message;
+        }
+        return StatusCode(StatusCodes.Status200OK, gResponse);
+    }
+
+    [HttpDelete]
+    public async Task<IActionResult> DeleteTipoCliente(int id)
+    {
+        GenericResponse<string> gResponse = new GenericResponse<string>();
+        try
+        {
+            gResponse.Estado = await _tipoClienteService.EliminarTipoCliente(id);
+        }
+        catch (Exception ex)
+        {
+            gResponse.Estado = false;
+            gResponse.Mensaje = ex.Message;
+        }
+        return StatusCode(StatusCodes.Status200OK, gResponse);
+    }
+
+    #endregion
 }
+

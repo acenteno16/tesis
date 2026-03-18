@@ -6,7 +6,7 @@ using AutoMapper;
 namespace Web.Utilities.AutoMapper;
 
 //conversion de los modelos a ViewModels y de ViewModels a modelos
-public class AutoMapperProfile:Profile
+public class AutoMapperProfile : Profile
 {
     public AutoMapperProfile()
     {
@@ -22,7 +22,7 @@ public class AutoMapperProfile:Profile
 
         CreateMap<VMUsuario, Usuario>()
             .ForMember(destino => destino.EsActivo, opt => opt.MapFrom(origen => origen.EsActivo == 1 ? true : false))
-            .ForMember(destino=>destino.IdRolNavigation,opt=>opt.Ignore());
+            .ForMember(destino => destino.IdRolNavigation, opt => opt.Ignore());
         #endregion
 
         #region Negocio
@@ -39,7 +39,7 @@ public class AutoMapperProfile:Profile
         #region Categoria
 
         CreateMap<Categoria, VMCategoria>()
-        .ForMember(destino => destino.EsActivo, opt => opt.MapFrom(origen => origen.EsActivo == true? 1 : 0));
+        .ForMember(destino => destino.EsActivo, opt => opt.MapFrom(origen => origen.EsActivo == true ? 1 : 0));
 
         CreateMap<VMCategoria, Categoria>()
         .ForMember(destino => destino.EsActivo, opt => opt.MapFrom(origen => origen.EsActivo == 1 ? true : false));
@@ -55,14 +55,14 @@ public class AutoMapperProfile:Profile
 
 
         CreateMap<VMProducto, Producto>()
-        .ForMember(destino => destino.EsActivo, opt => opt.MapFrom(origen => origen.EsActivo == 1?true : false))
+        .ForMember(destino => destino.EsActivo, opt => opt.MapFrom(origen => origen.EsActivo == 1 ? true : false))
         .ForMember(destino => destino.IdCategoriaNavigation, opt => opt.Ignore())
         .ForMember(destino => destino.Precio, opt => opt.MapFrom(origen => Convert.ToDecimal(origen.Precio, new CultureInfo("es-NI"))));
 
         #endregion
 
         #region TipoDocumentoVenta
-        CreateMap<TipoDocumentoVenta,VMTipoDocumento>().ReverseMap();
+        CreateMap<TipoDocumentoVenta, VMTipoDocumento>().ReverseMap();
 
         #endregion
 
@@ -74,14 +74,22 @@ public class AutoMapperProfile:Profile
         .ForMember(destino => destino.SubTotal, opt => opt.MapFrom(origen => Convert.ToString(origen.SubTotal.Value, new CultureInfo("es-NI"))))
         .ForMember(destino => destino.ImpuestoTotal, opt => opt.MapFrom(origen => Convert.ToString(origen.ImpuestoTotal.Value, new CultureInfo("es-NI"))))
         .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToString(origen.Total.Value, new CultureInfo("es-NI"))))
-        .ForMember(destino => destino.FechaRegistro, opt => opt.MapFrom(origen => origen.FechaRegistro.Value.ToString("dd/MM/yyyy")));
-
+        .ForMember(destino => destino.FechaRegistro, opt => opt.MapFrom(origen => origen.FechaRegistro.Value.ToString("dd/MM/yyyy")))
+        .ForMember(destino => destino.IdCliente, opt => opt.MapFrom(origen => origen.ClienteNavigation.Id));
 
 
         CreateMap<VMVenta, Venta>()
         .ForMember(destino => destino.SubTotal, opt => opt.MapFrom(origen => Convert.ToDecimal(origen.SubTotal, new CultureInfo("es-NI"))))
         .ForMember(destino => destino.ImpuestoTotal, opt => opt.MapFrom(origen => Convert.ToDecimal(origen.ImpuestoTotal, new CultureInfo("es-NI"))))
-        .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToString(origen.Total, new CultureInfo("es-NI"))));
+        .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToString(origen.Total, new CultureInfo("es-NI"))))
+        .ForPath(destino => destino.ClienteNavigation.Nombre, opt => opt.MapFrom(origen => origen.NombreCliente))
+        .ForPath(destino => destino.ClienteNavigation.Documento, opt => opt.MapFrom(origen => origen.DocumentoCliente))
+        .AfterMap((src, dest) =>
+        {
+            if (dest.ClienteNavigation == null)
+                dest.ClienteNavigation = new Cliente(); // ajustar namespace si hace falta
+        }
+        );
         #endregion
 
 
@@ -93,7 +101,7 @@ public class AutoMapperProfile:Profile
 
 
 
-        CreateMap<VMDetalleVenta,  DetalleVenta>()
+        CreateMap<VMDetalleVenta, DetalleVenta>()
        .ForMember(destino => destino.Precio, opt => opt.MapFrom(origen => Convert.ToDecimal(origen.Precio, new CultureInfo("es-Ni"))))
        .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToDecimal(origen.Total, new CultureInfo("es-Ni"))));
 
@@ -111,7 +119,10 @@ public class AutoMapperProfile:Profile
         .ForMember(destino => destino.TotalVenta, opt => opt.MapFrom(origen => Convert.ToString(origen.IdVentaNavigation.Total.Value, new CultureInfo("es-NI"))))
         .ForMember(destino => destino.DescripcionProducto, opt => opt.MapFrom(origen => origen.IdProductoNavigation.Descripcion))
         .ForMember(destino => destino.Precio, opt => opt.MapFrom(origen => Convert.ToString(origen.Precio, new CultureInfo("es-NI"))))
-        .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToString(origen.Total, new CultureInfo("es-NI"))));
+        .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToString(origen.Total, new CultureInfo("es-NI"))))
+        .ForMember(destino => destino.NombreCliente, opt => opt.MapFrom(origen => origen.IdVentaNavigation.ClienteNavigation.Nombre))
+        .ForMember(destino => destino.DocumentoCliente, opt => opt.MapFrom(origen => origen.IdVentaNavigation.ClienteNavigation.Documento))
+        ;
         #endregion
 
 
@@ -121,6 +132,21 @@ public class AutoMapperProfile:Profile
         .ForMember(destino => destino.SubMenus, opt => opt.MapFrom(origen => origen.InverseIdMenuPadreNavigation));
 
 
+        #endregion
+
+        #region Cliente
+
+        CreateMap<TipoCliente, VMTipoCliente>();
+        //.ForMember(destino => destino.Clientes, opt => opt.MapFrom(origen => origen.Cliente));
+
+        CreateMap<VMTipoCliente, TipoCliente>();
+        //.ForMember(destino => destino.Cliente, opt => opt.MapFrom(origen => origen.Clientes));
+
+        CreateMap<Cliente, VMCliente>()
+            .ForMember(destino => destino.TipoCliente, opt => opt.MapFrom(origen => origen.TipoCliente.Nombre));
+
+        CreateMap<VMCliente, Cliente>()
+            .ForPath(destino => destino.TipoCliente.Nombre, opt => opt.MapFrom(origen => origen.TipoCliente));
         #endregion
     }
 }

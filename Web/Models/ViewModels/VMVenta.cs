@@ -10,8 +10,8 @@ namespace Web.Models.ViewModels
 
         public int? IdTipoDocumentoVenta { get; set; }
         public string? TipoDocumentoVenta { get; set; }
+        public int? IdCliente { get; set; }
         public int? IdUsuario { get; set; }
-
 
         public string? Usuario { get; set; }
 

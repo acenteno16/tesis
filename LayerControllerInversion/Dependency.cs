@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using LayerBusiness.Interface;
 using LayerBusiness.Implementation;
+using LayerDataBase.DBContext;
 
 namespace LayerControllerInversion;
 
@@ -28,7 +29,9 @@ public static class Dependency
 
         services.AddScoped<ICorreoService, CorreoService>();
 
-        services.AddScoped<IFireBaseService, FireBaseService>();
+        services.AddScoped<IProviderStorage, FireBaseService>();
+
+        services.AddScoped<IProviderStorage, LocalStorageService>();
 
         services.AddScoped<IUtilitiesService, UtilitiesService>();
 
@@ -49,6 +52,11 @@ public static class Dependency
         services.AddScoped<IDashboardService, DashboardService>();
 
         services.AddScoped<IMenuService, MenuService>();
+
+        services.AddScoped<IClienteService, ClienteService>();
+
+        services.AddScoped<ITipoClienteService, TipoClienteService>();
+
     }
 
 }

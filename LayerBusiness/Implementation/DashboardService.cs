@@ -50,7 +50,7 @@ public class DashboardService : IDashboardService
             decimal resultado = query
                 .Select(v=>v.Total)
                 .Sum(v=>v.Value);//sumando sobre la misma columna
-            return Convert.ToString(resultado, new CultureInfo("es-NI"));
+            return resultado.ToString("N2", new CultureInfo("es-NI"));
         }
         catch
         {

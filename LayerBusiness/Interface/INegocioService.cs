@@ -5,6 +5,6 @@ public interface INegocioService
 {
     Task<Negocio> Get();
 
-    Task<Negocio> SaveChanges(Negocio entidad, Stream logo = null, string nombreLogo = "");
+    Task<(Negocio, bool)> SaveChanges(Negocio entidad, Stream logo = null, string nombreLogo = "");
 
 }

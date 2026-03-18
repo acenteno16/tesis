@@ -1,4 +1,5 @@
-﻿let valorImpuesto = 0;
+﻿
+let valorImpuesto = 0;
 
 $(document).ready(function () {
 
@@ -40,6 +41,46 @@ $(document).ready(function () {
         }
     })
 
+    $("#cboBuscarCliente").select2({
+        ajax: {
+            url: "/Clientes/FindCliente",
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            delay: 250,//tiempo de busqueda que demora
+            data: function (params) {
+                return {
+                    busqueda: params.term, // search term
+                };
+            },
+            processResults: function (data) {
+                console.log(data)
+                return {
+                    results: data.map((item) =>
+                    (
+                        {
+                            id: item.id,
+                            text: item.nombre,
+                            nombre: item.nombre,
+                            documento: item.documento,
+                            numeroRuc: item.numeroRuc,
+                            correo: item.correo,
+                            telefono: item.telefono,
+                            direccion: item.direccion,
+                            fechaRegistro: item.fechaRegistro,
+                            activo: item.activo,
+                            tipoCliente: item.tipoCliente
+                        }
+                    ))
+
+                };
+            },
+
+        },
+        language: "es",
+        placeholder: 'Buscar cliente',
+        minimumInputLength: 1,
+        templateResult: formatoResultadosCliente,
+    });
 
     //filtrando productos en el select2
     $("#cboBuscarProducto").select2({
@@ -61,13 +102,11 @@ $(document).ready(function () {
                         {
                             id: item.idProducto,
                             text: item.descripcion,
-
-
                             marca: item.marca,
                             categoria: item.categoria,
                             urlImagen: item.urlImagen,
                             precio: parseFloat(item.precio),
-
+                            stock: item.stock,
 
                         }
                     ))
@@ -84,6 +123,22 @@ $(document).ready(function () {
 
 });
 
+function formatoResultadosCliente(data) {
+    if (data.loading)
+        return data.text;
+
+    var contenedor = $(
+        `<table width="100%">
+            <tr>
+                <td>
+                    <p style="font-weight: bolder;margin:2px">${data.text}</p>
+                    <p style="margin:2px">${data.documento}</p>
+                </td>
+            </tr>
+        </table>`
+    );
+    return contenedor;
+}
 
 function formatoResultados(data)
 {
@@ -107,6 +162,9 @@ function formatoResultados(data)
     return contenedor;
 }
 
+$("#btnNuevoCliente").on("click", function () {
+    window.location.href = "/Clientes/index";
+})
 
 //cargar el foco al abrir el select2
 $(document).on("select2:open", function () {
@@ -131,14 +189,13 @@ $("#cboBuscarProducto").on("select2:select", function (e) {
 
     swal({
         title: data.marca,
-        text: data.text,
+        text: data.text + "\n" + "stock: " + data.stock,
         imageUrl: data.urlImagen,
         type:"input",
         showCancelButton: true,
         closeOnConfirm: false,
         inputPlaceholder: "Ingrese la Cantidad",
-    }, function (cantidad)
-    {
+    }, function (cantidad) {
         if (cantidad === false) return false;
         if (cantidad === "") {
             toastr.warning("", "Necesita ingresar la cantidad");
@@ -147,6 +204,10 @@ $("#cboBuscarProducto").on("select2:select", function (e) {
         if (isNaN(parseInt(cantidad))) {
             toastr.warning("", "Ingrese un valor numérico válido");
             return false;
+        }
+        if (cantidad > data.stock) {
+            toastr.warning("", "La cantidad ingresada no puede se mayor a lo que se encuentra registrado en stock");
+            return false;    
         }
 
         //obtjeto producto para agregar al detalle de venta osea al array productosParaVenta para la tabla y la venta
@@ -169,6 +230,11 @@ $("#cboBuscarProducto").on("select2:select", function (e) {
     )
 });
 
+let idClienteSeleccionado = 0;
+$("#cboBuscarCliente").on("select2:select", function (e) {
+    const data = e.params.data; 
+    idClienteSeleccionado = data.id;
+})
 
 function MostrarPrecioProductos() {
     let total = 0;
@@ -190,8 +256,8 @@ function MostrarPrecioProductos() {
                 ),
                 $("<td>").text(item.descripcionProducto),
                 $("<td>").text(item.cantidad),
-                $("<td>").text(parseFloat(item.precio).toFixed(2)),
-                $("<td>").text(parseFloat(item.total).toFixed(2))
+                $("<td>").text(parseFloat(item.precio).toFixed(2) + "C$"),
+                $("<td>").text(parseFloat(item.total).toFixed(2) + "C$")
 
             )
 
@@ -241,7 +307,8 @@ $("#btnTerminarVenta").on("click", function ()
         subTotal: $("#txtSubTotal").val(),
         impuestoTotal: $("#txtIGV").val(),
         total: $("#txtTotal").val(),
-        detalleVenta: vmDetalleVEnta
+        detalleVenta: vmDetalleVEnta,
+        idCliente: idClienteSeleccionado
     }
     console.log(venta);
     $("#btnTerminarVenta").LoadingOverlay("show");
@@ -261,6 +328,7 @@ $("#btnTerminarVenta").on("click", function ()
             $("#txtDocumentoCliente").val("")
             $("#txtNombreCliente").val("")
             $("#cboTipoDocumentoVenta").val($("#cboTipoDocumentoVenta option:first").val())
+            $("#cboBuscarCliente").val($("#cboBuscarCliente option:first").val())
 
             swal("Venta Registrada!", `Numero Venta:${responseJson.objeto.numeroVenta}`, "success")
 
