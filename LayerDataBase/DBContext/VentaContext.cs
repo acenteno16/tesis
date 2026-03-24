@@ -96,11 +96,13 @@ public partial class VentaContext : DbContext
                 new Configuracion { Id = 5, Recurso = "FireBase_Storage", Propiedad = "carpeta_usuario", Valor = "IMAGENES_USUARIO" },
                 new Configuracion { Id = 6, Recurso = "FireBase_Storage", Propiedad = "carpeta_producto", Valor = "IMAGENES_PRODUCTO" },
                 new Configuracion { Id = 7, Recurso = "FireBase_Storage", Propiedad = "carpeta_logo", Valor = "IMAGENES_LOGO" },
-                new Configuracion { Id = 8, Recurso = "Servicio_Correo", Propiedad = "correo", Valor = "cesarcerdacomputer@gmail.com" },
-                new Configuracion { Id = 9, Recurso = "Servicio_Correo", Propiedad = "clave", Valor = "Test123" },
+                new Configuracion { Id = 8, Recurso = "Servicio_Correo", Propiedad = "correo", Valor = "edwin.noviembre.0306@gmail.com" },
+                new Configuracion { Id = 9, Recurso = "Servicio_Correo", Propiedad = "clave", Valor = "plpq ogir ilah plpu" },
                 new Configuracion { Id = 10, Recurso = "Servicio_Correo", Propiedad = "alias", Valor = "SistemaWebVentas.com" },
                 new Configuracion { Id = 11, Recurso = "Servicio_Correo", Propiedad = "host", Valor = "smtp.gmail.com" },
-                new Configuracion { Id = 12, Recurso = "Servicio_Correo", Propiedad = "puerto", Valor = "587" }
+                new Configuracion { Id = 12, Recurso = "Servicio_Correo", Propiedad = "puerto", Valor = "587" },
+                new Configuracion { Id = 13, Recurso = "ProviderStorage", Propiedad = "typeStorage", Valor = "0" },
+                new Configuracion { Id = 14, Recurso = "StorageLocal", Propiedad = "pathLocalStorage", Valor = @"C:\SystemSale\LocalStorage" }
             );
         });
 
