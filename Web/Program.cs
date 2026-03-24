@@ -43,11 +43,13 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+string path = @"C:\SystemSale\LocalStorage";
+if (!Directory.Exists(path)) Directory.CreateDirectory(path);
 
 app.UseStaticFiles(new StaticFileOptions
 { 
-    FileProvider = new PhysicalFileProvider(@"C:\SystemSale\LocalStorage"),
-    RequestPath = "/images"
+    FileProvider = new PhysicalFileProvider(path),
+    RequestPath = "/images",
 });
 
 app.UseHttpsRedirection();
