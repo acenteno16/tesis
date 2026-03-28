@@ -44,6 +44,8 @@ public class VentaRepository : GenericRepository<Venta>, IVentaRepository
 
                 entity.NumeroVenta = numeeroVenta;
 
+
+
                 await _dbVentaContext.Venta.AddAsync(entity);
                 await _dbVentaContext.SaveChangesAsync();
 

@@ -66,6 +66,7 @@ const Tipo_Cliente =
     id: 0,
     nombre: "",
     descripcion: "",
+    activo: false
 } 
 
 const Cliente =

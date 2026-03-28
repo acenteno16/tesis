@@ -41,7 +41,9 @@ namespace LayerBusiness.Implementation
 
             if (searchTipoCliente == null) return false;
 
-            bool response = await _clienteRepository.Delete(searchTipoCliente);
+            searchTipoCliente.Activo = false;
+
+            bool response = await _clienteRepository.Update(searchTipoCliente);
             return !response ? false : true;
         }
 
@@ -86,7 +88,7 @@ namespace LayerBusiness.Implementation
 
         public async Task<Cliente> ObtenerCliente(int id)
         {
-            var response = await _clienteRepository.Consult(c => c.Id == id);
+            var response = await _clienteRepository.Consult(c => c.Id == id && c.Activo);
             return response.FirstOrDefault();
         }
 

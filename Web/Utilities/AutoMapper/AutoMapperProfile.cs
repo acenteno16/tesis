@@ -86,8 +86,18 @@ public class AutoMapperProfile : Profile
         .ForPath(destino => destino.ClienteNavigation.Documento, opt => opt.MapFrom(origen => origen.DocumentoCliente))
         .AfterMap((src, dest) =>
         {
-            if (dest.ClienteNavigation == null)
-                dest.ClienteNavigation = new Cliente(); // ajustar namespace si hace falta
+            if (src.IdCliente > 0) {
+                dest.IdCliente = src.IdCliente;
+                dest.ClienteNavigation = null;
+            }
+            else {
+                dest.ClienteNavigation = new Cliente
+                {
+                    Nombre = src.NombreCliente,
+                    Documento = src.DocumentoCliente
+                };
+            } 
+
         }
         );
         #endregion
