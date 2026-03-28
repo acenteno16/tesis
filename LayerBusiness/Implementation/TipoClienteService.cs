@@ -31,7 +31,9 @@ namespace LayerBusiness.Implementation
 
             if (searchTipoCliente == null) return false;
             
-            bool response = await _tipoClienteRepository.Delete(searchTipoCliente);
+            searchTipoCliente.Activo = false;
+
+            bool response = await _tipoClienteRepository.Update(searchTipoCliente);
             return !response ? false : true;
         }
 
@@ -43,19 +45,19 @@ namespace LayerBusiness.Implementation
 
         public async Task<List<TipoCliente>> ListarTipoCliente()
         {
-            var response = await _tipoClienteRepository.Consult();
+            var response = await _tipoClienteRepository.Consult(tc => tc.Activo);
             return response.ToList();
         }
 
         public async Task<TipoCliente> ObtenerTipoCliente(int id)
         {
-            var response = await _tipoClienteRepository.Consult(c => c.Id == id);
+            var response = await _tipoClienteRepository.Consult(c => c.Id == id && c.Activo);
             return response.FirstOrDefault();
         }
 
         public async Task<TipoCliente> ObtenerTipoClientePorNombre(string nombre)
         {
-            var response = await _tipoClienteRepository.Consult(c => c.Nombre.Equals(nombre));
+            var response = await _tipoClienteRepository.Consult(c => c.Nombre.Equals(nombre) && c.Activo);
             return response.FirstOrDefault();
         }
     }

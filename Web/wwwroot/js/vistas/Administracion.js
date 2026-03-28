@@ -338,6 +338,7 @@ const Tipo_Cliente =
     id: 0,
     nombre: "",
     descripcion: "",
+    activo: false,
 } 
 
 function MostrarModalTipoCliente(modelo = Tipo_Cliente) {
@@ -365,7 +366,7 @@ $("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
         fila = $(this).closest("tr");
     }
 
-    const data = tablaData.row(fila).data();
+    const data = tablaTipoCliente.row(fila).data();
 
     swal({
         title: "Esta Seguro?",
@@ -389,9 +390,9 @@ $("#TipoClientTable tbody").on("click", ".btn-eliminar", function () {
                 return response.ok ? response.json() : Promise.reject(response)//si se devuelve la respuesta retorna el json si no cancela la promesa
             }).then(responseJson => {
                 if (responseJson.estado) {
-                    tablaData.row(fila).remove().draw()
+                    tablaTipoCliente.row(fila).remove().draw()
 
-                    swal("Listo!", "Usuario Eliminado", "success")
+                    swal("Listo!", "Tipo de cliente eliminado", "success")
                 } else {
                     swal("Error!", responseJson.mensaje, "error")
                 }
@@ -427,6 +428,7 @@ $("#btnGuardarTipoCliente").click(function () {
     modelo["id"] = id == 0 ? null : id
     modelo["nombre"] = $("#txtNombre").val()
     modelo["descripcion"] = $("#txtDescripcion").val()
+    modelo["activo"] = true;
 
     const formData = new FormData();
 
@@ -436,10 +438,12 @@ $("#btnGuardarTipoCliente").click(function () {
 
     //creando un recurso 
     if (modelo.id == 0 || modelo.id == null) {
-        const formDataCreated = new FormData;
+        const formDataCreated = new FormData();
         formDataCreated.append("Id", modelo.id);
         formDataCreated.append("Nombre", modelo.nombre);
         formDataCreated.append("Descripcion", modelo.descripcion);
+        formDataCreated.append("Activo", modelo.activo.toString());
+
         fetch("/Administracion/CreateTipoCliente", {
             method: "POST",
             body: formDataCreated
@@ -450,7 +454,7 @@ $("#btnGuardarTipoCliente").click(function () {
         }).then(responseJson => {
             if (responseJson.estado) {
 
-                tablaData.row.add(responseJson.objeto).draw(false)
+                tablaTipoCliente.row.add(responseJson.objeto).draw(false)
 
                 $("#modalData").modal("hide")
                 swal("Listo!", "Tipo de cliente creado", "success")

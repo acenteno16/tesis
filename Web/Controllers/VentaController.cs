@@ -60,7 +60,7 @@ public class VentaController : Controller
 
     //endpoint para registrar la venta
     [HttpPost]
-    public async  Task<IActionResult> RegistrarVenta([FromBody] VMVenta vmVenta)
+    public async  Task<IActionResult> RegistrarVenta([FromBody] VMVenta vmVenta) 
     {
         GenericResponse<VMVenta> gResponse = new GenericResponse<VMVenta>();
         try

@@ -241,7 +241,7 @@ public partial class VentaContext : DbContext
                 .HasColumnName("urlLogo");
 
             entity.HasData(
-                new Negocio { IdNegocio = 1, NumeroDocumento = "J7890K78", Nombre = null, Correo = "compuStore@gmail.com", Direccion = "Frente a Farmacia Praga", Telefono = "89842228", PorcentajeImpuesto = 15, SimboloMoneda = "C$" }
+                new Negocio { IdNegocio = 1, NumeroDocumento = "J7890K78", Nombre = "Negocio 1", Correo = "compuStore@gmail.com", Direccion = "Frente a Farmacia Praga", Telefono = "89842228", PorcentajeImpuesto = 15, SimboloMoneda = "C$" }
             );
         });
 
