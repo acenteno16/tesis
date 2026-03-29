@@ -57,6 +57,7 @@ public class VentaService : IVentaService
             ).Include(tdv=> tdv.IdTipoDocumentoVentaNavigation)
             .Include(u=> u.IdUsuarioNavigation)
             .Include(dv=>dv.DetalleVenta)
+            .Include(c => c.ClienteNavigation)
             .ToList();
         }
         else
@@ -66,6 +67,7 @@ public class VentaService : IVentaService
             .Include(tdv=> tdv.IdTipoDocumentoVentaNavigation)
             .Include(u=> u.IdUsuarioNavigation)
             .Include(dv=>dv.DetalleVenta)
+            .Include(c => c.ClienteNavigation)
             .ToList();
         } 
     }

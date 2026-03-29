@@ -13,6 +13,7 @@ public interface IProductoService
 
     Task<Producto> Update(Producto entityProduct, Stream photo = null, string namePhoto = "");
 
-
+    Task<List<Producto>> GetAllByExcel(Stream stream);
     Task<bool> Delete(int idProducto);
+    Task<IEnumerable<Producto>> AddRange(List<Producto> productos);
 }

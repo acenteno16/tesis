@@ -13,6 +13,8 @@ public interface IGenericRepository<TEntity> where TEntity : class //para todas 
 
     Task<TEntity> Create(TEntity entity);
 
+    Task<IEnumerable<TEntity>> CreateRange(IEnumerable<TEntity> entities);
+
     Task<bool> Update(TEntity entity);
 
     Task<bool> Delete(TEntity entity);
