@@ -56,6 +56,7 @@ public static class Dependency
         services.AddScoped<IClienteService, ClienteService>();
 
         services.AddScoped<ITipoClienteService, TipoClienteService>();
+        services.AddScoped<IExcelService, ExcelService>();
 
     }
 

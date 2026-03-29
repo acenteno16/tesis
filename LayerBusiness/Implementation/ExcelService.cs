@@ -11,7 +11,7 @@ namespace LayerBusiness.Implementation
     public class ExcelService : IExcelService
     {
         public async Task<List<T>> ReaderExcel<T>(
-            Stream stream, 
+            Stream stream,
             Dictionary<string, string> columns
         ) where T : new()
         {
@@ -49,12 +49,21 @@ namespace LayerBusiness.Implementation
                     if (prop == null || cellValue.IsBlank)
                         continue;
 
+                    var targetType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
+
                     try
                     {
-                        var valorConvertido = Convert.ChangeType(
-                            cellValue,
-                            Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType
-                        );
+                        var getValueMethod = typeof(IXLCell).GetMethod("GetValue", Type.EmptyTypes);
+                        object valorConvertido;
+                        if(getValueMethod != null)
+                        {
+                            var genericGetValue = getValueMethod.MakeGenericMethod(targetType);
+                            valorConvertido = genericGetValue.Invoke(row.Cell(colIndex), null);
+                        }
+                        else
+                        {
+                            valorConvertido = Convert.ChangeType(cellValue, targetType);
+                        }
 
                         prop.SetValue(item, valorConvertido);
                     }

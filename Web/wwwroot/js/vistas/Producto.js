@@ -122,7 +122,7 @@ function MostrarModal(modelo = MODELO_BASE) {
     $("#txtCodigoBarra").val(modelo.codigoBarra)
     $("#txtMarca").val(modelo.marca)
     $("#txtDescripcion").val(modelo.descripcion),
-    $("#cboCategoria").val(modelo.idCategoria)
+        $("#cboCategoria").val(modelo.idCategoria)
     $("#txtStock").val(modelo.stock)
     $("#txtPrecio").val(modelo.precio)
     $("#cboEstado").val(modelo.esActivo)
@@ -186,7 +186,7 @@ $("#btnGuardar").click(function () {
     modelo["precio"] = $("#txtPrecio").val()
     modelo["esActivo"] = $("#cboEstado").val()
 
-    const inputFoto = document.getElementById("txtImagen") 
+    const inputFoto = document.getElementById("txtImagen")
 
     console.log(modelo);
 
@@ -213,9 +213,9 @@ $("#btnGuardar").click(function () {
                 tablaData.row.add(responseJson.objeto).draw(false)
 
                 $("#modalData").modal("hide")
-                swal("Listo!", "Producto Creado", "success")
+                swal.fire("Listo!", "Producto Creado", "success")
             } else {
-                swal("Error!", responseJson.mensaje, "error")
+                swal.fire("Error!", responseJson.mensaje, "error")
             }
         })
 
@@ -232,9 +232,9 @@ $("#btnGuardar").click(function () {
                 tablaData.row(filaSeleccionada).data(responseJson.objeto).draw(false);
                 filaSeleccionada = null;
                 $("#modalData").modal("hide")
-                swal("Listo!", "Produdcto Editado", "success")
+                swal.fire("Listo!", "Produdcto Editado", "success")
             } else {
-                swal("Error!", responseJson.mensaje, "error")
+                swal.fire("Error!", responseJson.mensaje, "error")
             }
         })
 
@@ -274,7 +274,7 @@ $("#tbdata tbody").on("click", ".btn-eliminar", function () {
 
     const data = tablaData.row(fila).data();
 
-    swal({
+    swal.fire({
         title: "Esta Seguro?",
         text: `Eliminar al Producto: ${data.descripcion}`,
         type: "warning",
@@ -284,8 +284,8 @@ $("#tbdata tbody").on("click", ".btn-eliminar", function () {
         cancelButtonText: "No,Cancelar",
         closeOnConfirm: false,
         closeOnCancel: true
-    }, function (respuesta) {
-        if (respuesta == true) {
+    }).then((result) => {
+        if (result.isConfirmed == true) {
             $(".showSweetAlert").LoadingOverlay("show");
 
             fetch(`/Inventario/EliminarProducto?idProducto=${data.idProducto}`, {
@@ -298,12 +298,136 @@ $("#tbdata tbody").on("click", ".btn-eliminar", function () {
                 if (responseJson.estado) {
                     tablaData.row(fila).remove().draw()
 
-                    swal("Listo!", "Producto Eliminado", "success")
+                    swal.fire("Listo!", "Producto Eliminado", "success")
                 } else {
-                    swal("Error!", responseJson.mensaje, "error")
+                    swal.fire("Error!", responseJson.mensaje, "error")
                 }
             })
         }
+    })
+})
+
+let productosExcel = [MODELO_BASE];
+
+$("#btnProductsExcel").click(async function () {
+
+    const result = await Swal.fire({
+        title: 'Cargar productos desde excel',
+        html: `
+            <input type="file" id="fileInput" hidden />
+            <button id="btnSelect" class="btn btn-primary">Seleccionar archivo</button>
+            <p id="fileName" class="mt-2 text-muted"></p>
+        `,
+        didOpen: () => {
+            const input = document.getElementById('fileInput');
+            const btn = document.getElementById('btnSelect');
+            const text = document.getElementById('fileName');
+
+            btn.addEventListener('click', () => input.click());
+
+            input.addEventListener('change', () => {
+                text.textContent = input.files[0]?.name || '';
+            });
+        },
+        preConfirm: () => {
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) {
+                Swal.showValidationMessage('Debes seleccionar un archivo');
+                return false;
+            }
+            return file;
+        }
+    });
+
+    if (!result.isConfirmed) return;
+
+    const file = result.value;
+
+    const formData = new FormData();
+    formData.append("stream", file);
+
+    try {
+        const response = await fetch("/Inventario/obtenerProductosExcel", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error();
+        }
+
+        const responseJson = await response.json();
+        productosExcel = responseJson.objeto;
+
+        cargarProductosExcel();
+    } catch {
+        swal("Error", "Hubo un error al subir el archivo", "error");
     }
-    )
-}) 
+});
+
+function cargarProductosExcel() {
+    let rows = productosExcel.map(p => `
+        <tr>
+            <td>${p.codigoBarra ?? ''}</td>
+            <td>${p.marca ?? ''}</td>
+            <td>${p.descripcion ?? ''}</td>
+            <td>${p.idCategoria ?? ''}</td>
+            <td>${p.stock ?? ''}</td>
+            <td>${p.precio ?? ''}</td>
+        </tr>
+    `).join("");
+
+    swal.fire({
+        showCancelButton: true,
+        confirmButtonClass: "btn-success",
+        confirmButtonText: "Agregar",
+        cancelButtonText: "Cancelar",
+        closeOnConfirm: false,
+        closeOnCancel: true,
+        title: "Productos importados desde Excel",
+        width: "1000px",
+        html: `
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Código de Barra</th>
+                        <th>Marca</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Stock</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        `
+    })
+    .then((result) => {
+        if (!result.isConfirmed) {
+            return;
+        }
+        $(".showSweetAlert").LoadingOverlay("show");
+
+        fetch(`/Inventario/CrearProductos`, {
+            method: "POST",
+            body: JSON.stringify(productosExcel),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }).then(response => {
+            $(".showSweetAlert").LoadingOverlay("hide");
+            return response.ok ? response.json() : Promise.reject(response)//si se devuelve la respuesta retorna el json si no cancela la promesa
+        }).then(responseJson => {
+            if (responseJson.estado) {
+                responseJson.objeto.forEach(p =>
+                    tablaData.row.add(p).draw(false)
+                )
+                swal.fire("Listo!", "Productos creados", "success")
+            } else {
+                swal.fire("Error!", responseJson.mensaje, "error")
+            }
+        })
+    })
+}

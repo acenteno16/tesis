@@ -201,5 +201,55 @@ public class InventarioController : Controller
         }
         return StatusCode(StatusCodes.Status200OK, gResponse);
     }
+
+    [HttpPost]
+    public async Task<IActionResult> obtenerProductosExcel([FromForm] IFormFile stream)
+    {
+        GenericResponse<List<VMProducto>> gResponse = new();
+        try
+        {
+            if(stream == null || stream.Length == 0)
+            {
+                gResponse.Estado = false;
+                gResponse.Mensaje = "Archivo no encontrado";
+                return StatusCode(StatusCodes.Status500InternalServerError, gResponse);
+            }
+            
+            using var fileStream = stream.OpenReadStream();
+
+            List<Producto> productos = await _productoService.GetAllByExcel(fileStream);
+            List<VMProducto> vmProductos = _mapper.Map<List<VMProducto>>(productos);
+            gResponse.Estado = true;
+            gResponse.objeto = vmProductos;
+        }
+        catch (Exception ex)
+        {
+            gResponse.Estado = false;
+            gResponse.Mensaje = ex.Message;
+        }
+        return StatusCode(StatusCodes.Status200OK, gResponse);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CrearProductos([FromBody] List<VMProducto> vmProductos)
+    {
+        GenericResponse<List<VMProducto>> gResponse = new();
+        try
+        {
+            List<Producto> productos = _mapper.Map<List<Producto>>(vmProductos);
+            var responseProductos = await _productoService.AddRange(productos);
+            List<VMProducto> productsViewModel = _mapper.Map<List<VMProducto>>(responseProductos);
+
+            gResponse.Estado = true;
+            gResponse.Mensaje = "Productos guardados correctamente";
+            gResponse.objeto = productsViewModel;
+        }
+        catch (Exception ex)
+        {
+            gResponse.Estado = false;
+            gResponse.Mensaje = ex.Message;
+        }
+        return StatusCode(StatusCodes.Status200OK, gResponse);
+    }
     #endregion
 }

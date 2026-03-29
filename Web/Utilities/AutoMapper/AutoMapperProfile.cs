@@ -75,7 +75,10 @@ public class AutoMapperProfile : Profile
         .ForMember(destino => destino.ImpuestoTotal, opt => opt.MapFrom(origen => Convert.ToString(origen.ImpuestoTotal.Value, new CultureInfo("es-NI"))))
         .ForMember(destino => destino.Total, opt => opt.MapFrom(origen => Convert.ToString(origen.Total.Value, new CultureInfo("es-NI"))))
         .ForMember(destino => destino.FechaRegistro, opt => opt.MapFrom(origen => origen.FechaRegistro.Value.ToString("dd/MM/yyyy")))
-        .ForMember(destino => destino.IdCliente, opt => opt.MapFrom(origen => origen.ClienteNavigation.Id));
+        .ForMember(destino => destino.IdCliente, opt => opt.MapFrom(origen => origen.ClienteNavigation.Id))
+        .ForMember(destino => destino.NombreCliente, opt => opt.MapFrom(origen => origen.ClienteNavigation.Nombre))
+        .ForMember(destino => destino.DocumentoCliente, opt => opt.MapFrom(origen => origen.ClienteNavigation.Documento))
+        ;
 
 
         CreateMap<VMVenta, Venta>()
