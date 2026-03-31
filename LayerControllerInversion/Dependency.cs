@@ -58,6 +58,8 @@ public static class Dependency
         services.AddScoped<ITipoClienteService, TipoClienteService>();
         services.AddScoped<IExcelService, ExcelService>();
 
+        services.AddScoped<ICotizacionService, CotizacionService>();
+
     }
 
 }

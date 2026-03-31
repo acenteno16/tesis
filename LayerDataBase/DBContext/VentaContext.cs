@@ -191,7 +191,7 @@ public partial class VentaContext : DbContext
                 new Menu { IdMenu = 12, Descripcion = "Reporte de Ventas", Controlador = "Reporte", PaginaAccion = "ReporteVentas", Icono = null, EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 5 },
                 new Menu { IdMenu = 13, Descripcion = "Clientes", Controlador = "Clientes", PaginaAccion = "Index", Icono = "fa fa-user", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 13 },
                 new Menu { IdMenu = 14, Descripcion = "Tipo de clientes", Controlador = "Administracion", PaginaAccion = "TipoCliente", Icono = "fa fa-users", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 2 },
-                new Menu { IdMenu = 15, Descripcion = "Cotización", Controlador = null, PaginaAccion = "Index", Icono = "fa fa-money", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 15 }
+                new Menu { IdMenu = 15, Descripcion = "Cotización", Controlador = "Cotizacion", PaginaAccion = "Cotizacion", Icono = "fa fa-money", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 15 }
                 );
         });
 
@@ -239,9 +239,12 @@ public partial class VentaContext : DbContext
                 .HasMaxLength(500)
                 .IsUnicode(false)
                 .HasColumnName("urlLogo");
-
+            entity.Property(e => e.Responsable)
+                .HasMaxLength(120)
+                .IsUnicode(false)
+                .HasColumnName("responsable");
             entity.HasData(
-                new Negocio { IdNegocio = 1, NumeroDocumento = "J7890K78", Nombre = "Negocio 1", Correo = "compuStore@gmail.com", Direccion = "Frente a Farmacia Praga", Telefono = "89842228", PorcentajeImpuesto = 15, SimboloMoneda = "C$" }
+                new Negocio { IdNegocio = 1, NumeroDocumento = "J7890K78", Nombre = "CONNECT NETWORK SOLUTIONS", Correo = "compuStore@gmail.com", Direccion = "Frente a Farmacia Praga", Telefono = "89842228", PorcentajeImpuesto = 15, SimboloMoneda = "C$", Responsable = "EDUARDO BRONGERS" }
             );
         });
 
