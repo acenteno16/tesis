@@ -20,6 +20,7 @@
             $("#txtImpuesto").val(impuestoDecimal);
             $("#txtSimboloMoneda").val(objNegocio.simboloMoneda);
             $("#imgLogo").attr("src", objNegocio.urlLogo);
+            $("#txtResponsable").val(objNegocio.responsable)
         } else {
             swal("Error!", responseJson.mensaje, "error")
         }
@@ -58,12 +59,13 @@ $("#btnGuardarCambios").click(function () {
 
     const modeloNegocio = {
         numeroDocumento: $("#txtNumeroDocumento").val(),
-        razonSocial: $("#txtRazonSocial").val(),
+        nombre: $("#txtRazonSocial").val(),
         correo: $("#txtCorreo").val(),
         direccion: $("#txtDireccion").val(),
         telefono: $("#txTelefono").val(),
         porcentajeImpuesto: $("#txtImpuesto").val(),
         simboloMoneda: $("#txtSimboloMoneda").val(),
+        responsable: $("#txtResponsable").val()
     }  
 
     const inputLogo = document.getElementById("txtLogo");

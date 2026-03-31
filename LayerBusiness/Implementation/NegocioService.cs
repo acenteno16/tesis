@@ -45,13 +45,14 @@ public class NegocioService : INegocioService
 
             negocio_encontrado.NumeroDocumento = entidad.NumeroDocumento;
             negocio_encontrado.Nombre = entidad.Nombre;
+            negocio_encontrado.Responsable = entidad.Responsable;
             negocio_encontrado.Correo = entidad.Correo;
             negocio_encontrado.Direccion = entidad.Direccion;
             negocio_encontrado.Telefono = entidad.Telefono;
             negocio_encontrado.PorcentajeImpuesto = entidad.PorcentajeImpuesto;
             negocio_encontrado.SimboloMoneda = entidad.SimboloMoneda;
 
-            negocio_encontrado.NombreLogo = negocio_encontrado.NombreLogo == ""
+            negocio_encontrado.NombreLogo = string.IsNullOrEmpty(negocio_encontrado.NombreLogo)
                     ? nombreLogo
                     : negocio_encontrado.NombreLogo;
 

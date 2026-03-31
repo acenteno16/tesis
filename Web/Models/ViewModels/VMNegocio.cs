@@ -19,6 +19,7 @@
         public decimal? PorcentajeImpuesto { get; set; }
 
         public string? SimboloMoneda { get; set; }
+        public string? Responsable { get; set; }
 
 
     }

@@ -292,7 +292,7 @@ public class AdministracionController : Controller
             vmNegocio = _mapper.Map<VMNegocio>(negocio_editado.Item1);
             bool isStorageLocal = negocio_editado.Item2;
             if (isStorageLocal) { 
-                vmNegocio.UrlLogo = $"{this.Request.Scheme}://{this.Request.Host}/{vmNegocio.UrlLogo}";
+                vmNegocio.UrlLogo = $"{this.Request.Scheme}://{this.Request.Host}{vmNegocio.UrlLogo}";
             }
             gResponse.Estado = true;
             gResponse.objeto = vmNegocio;
