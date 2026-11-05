@@ -32,13 +32,45 @@
             background-position: center; /* centra la imagen */
             background-repeat: no-repeat; /* evita repeticiones */
         }
+        /*nuevas propiedades de css texto login */
+        .login-header {
+            margin-bottom: 28px;
+        }
 
+        .login-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #16254a;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1f2c4f;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+        /*fin propiedades texto*/
    </style>
 
 </head>
 
-<body style="background-color: rgb(43, 50, 69) !important;">
+<!--<body style="background-color: rgb(43, 50, 69) !important;"> centrado de login -->
+<body style="
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('/img/login-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
     <div class="container">
 
         <!-- Outer Row -->
@@ -46,7 +78,7 @@
 
             <div class="col-xl-10 col-lg-12 col-md-9">
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card o-hidden border-0 shadow-lg">
                     <div class="card-body p-0">
                         <!-- Nested Row within Card Body -->
                         <div class="row">
@@ -56,8 +88,10 @@
                             <div class="col-lg-6">
                                 <div class="p-5">
 
-                                    <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4">BIENVENIDO</h1>
+                                    <div class="text-center login-header">
+                                        <!-- <h1 class="h4 text-gray-900 mb-4">BIENVENIDO</h1>-->
+                                        <h1 class="login-title">BIENVENIDO</h1>
+                                        <div class="login-subtitle">AL SISTEMA DE CORTASA</div>
                                     </div>
 
                                     <form class="user" asp-controller="Login" asp-action="Acceso" method="post">

@@ -9,6 +9,12 @@
 
 @foreach (var menu in Model)
 {
+    // Ocultar opción Cotización del menú 03-09-2026
+    if (menu.Descripcion?.Trim().Equals("Cotización", StringComparison.OrdinalIgnoreCase) == true ||
+    menu.Descripcion?.Trim().Equals("Cotizacion", StringComparison.OrdinalIgnoreCase) == true)
+    {
+        continue;
+    }
 
     if (menu.SubMenus.Count == 0)
     {

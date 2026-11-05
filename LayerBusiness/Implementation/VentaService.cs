@@ -80,6 +80,7 @@ public class VentaService : IVentaService
         return query.Include(tdv=> tdv.IdTipoDocumentoVentaNavigation)
                     .Include(u=> u.IdUsuarioNavigation)
                     .Include(dv=>dv.DetalleVenta)
+                    .Include(c => c.ClienteNavigation) // se agrega el cliente 03-09-2026
                     .First();//la primera o por defecto 
     }
 
