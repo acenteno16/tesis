@@ -146,12 +146,32 @@ public class AdministracionController : Controller
         {
             gResponse.Estado = await _usuarioService.Delete(idUsuario);
         }
-        catch (Exception ex) 
+        catch (Exception ex)
         {
             gResponse.Estado = false;
             gResponse.Mensaje = ex.Message;
 
         }
+        return StatusCode(StatusCodes.Status200OK, gResponse);
+    }
+
+
+    [HttpPost]
+    [Authorize(Roles = "1")]
+    public async Task<IActionResult> Restablecer2FA(int idUsuario)
+    {
+        GenericResponse<bool> gResponse = new GenericResponse<bool>();
+
+        try
+        {
+            gResponse.Estado = await _usuarioService.RestablecerAutenticador(idUsuario);
+        }
+        catch (Exception ex)
+        {
+            gResponse.Estado = false;
+            gResponse.Mensaje = ex.Message;
+        }
+
         return StatusCode(StatusCodes.Status200OK, gResponse);
     }
 

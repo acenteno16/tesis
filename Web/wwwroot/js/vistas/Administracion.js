@@ -69,11 +69,22 @@ $(document).ready(function ()
                 }
             },
             {
-                "defaultContent": '<button class="btn btn-primary btn-editar btn-sm mr-2"><i class="fas fa-pencil-alt"></i></button>' +
-                    '<button class="btn btn-danger btn-eliminar btn-sm"><i class="fas fa-trash-alt"></i></button>',
+                "data": null,
+                "render": function (data, type, row) {
+                    let botones = '';
+
+                    if (window.esAdmin && row.autenticadorConfigurado) {
+                        botones += '<button class="btn btn-warning btn-reset2fa btn-sm mr-2" title="Restablecer 2FA"><i class="fas fa-shield-alt"></i></button>';
+                    }
+
+                    botones += '<button class="btn btn-primary btn-editar btn-sm mr-2"><i class="fas fa-pencil-alt"></i></button>' +
+                        '<button class="btn btn-danger btn-eliminar btn-sm"><i class="fas fa-trash-alt"></i></button>';
+
+                    return botones;
+                },
                 "orderable": false,
                 "searchable": false,
-                "width": "80px"
+                "width": "120px"
             }
         ],
         order: [[0, "desc"]],
@@ -329,6 +340,53 @@ $("#tbdata tbody").on("click", ".btn-eliminar", function () {
 
 
 
+
+
+//restablecer 2FA (solo admin)
+$("#tbdata tbody").on("click", ".btn-reset2fa", function () {
+    let fila;
+    if ($(this).closest("tr").hasClass("child")) {
+        fila = $(this).closest("tr").prev();
+
+    } else {
+        fila = $(this).closest("tr");
+    }
+
+    const data = tablaData.row(fila).data();
+
+    swal({
+        title: "Restablecer 2FA?",
+        text: `Se quitará el autenticador de: ${data.nombre}. En su próximo inicio de sesión deberá escanear el QR nuevamente.`,
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonClass: "btn-danger",
+        confirmButtonText: "Si, restablecer",
+        cancelButtonText: "No, cancelar",
+        closeOnConfirm: false,
+        closeOnCancel: true
+    }, function (respuesta) {
+        if (respuesta == true) {
+            $(".showSweetAlert").LoadingOverlay("show");
+
+            fetch(`/Administracion/Restablecer2FA?idUsuario=${data.idUsuario}`, {
+                method: "POST",
+            }).then(response => {
+
+                $(".showSweetAlert").LoadingOverlay("hide");
+                return response.ok ? response.json() : Promise.reject(response);
+            }).then(responseJson => {
+                if (responseJson.estado) {
+                    swal("Listo!", "2FA restablecido", "success");
+                    tablaData.ajax.reload(null, false);
+                } else {
+                    swal("Error!", responseJson.mensaje, "error");
+                }
+            }).catch(() => {
+                swal("Error!", "No se pudo restablecer el 2FA", "error");
+            });
+        }
+    });
+})
 
 
 /* tipo de cliente */

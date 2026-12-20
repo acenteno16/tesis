@@ -26,6 +26,10 @@ public partial class Usuario
 
     public string? Clave { get; set; }
 
+    public string? SecretoAutenticador { get; set; }
+
+    public bool? AutenticadorConfigurado { get; set; }
+
     public bool? EsActivo { get; set; }
 
     public DateTime? FechaRegistro { get; set; }

@@ -25,6 +25,13 @@ public interface IUsuarioService
     //Login
     Task<Usuario> GetByCredentials(string email,string pass);
 
+    //Autenticación en dos pasos (2FA)
+    Task<bool> GuardarSecretoAutenticador(int idUsuario, string secreto);
+
+    Task<bool> ConfirmarAutenticador(int idUsuario);
+
+    Task<bool> RestablecerAutenticador(int idUsuario);
+
     //Profile
     Task<bool> ChangePass(int idUsuario, string pass, string newPass);
 

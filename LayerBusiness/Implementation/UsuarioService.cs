@@ -200,6 +200,50 @@ public class UsuarioService : IUsuarioService
     }
 
 
+    public async Task<bool> GuardarSecretoAutenticador(int idUsuario, string secreto)
+    {
+        Usuario usuario = await _repository.Get(u => u.IdUsuario == idUsuario);
+        if (usuario == null)
+        {
+            throw new TaskCanceledException("No se encontró el usuario");
+        }
+
+        usuario.SecretoAutenticador = secreto;
+        usuario.AutenticadorConfigurado = false;
+
+        return await _repository.Update(usuario);
+    }
+
+
+    public async Task<bool> ConfirmarAutenticador(int idUsuario)
+    {
+        Usuario usuario = await _repository.Get(u => u.IdUsuario == idUsuario);
+        if (usuario == null)
+        {
+            throw new TaskCanceledException("No se encontró el usuario");
+        }
+
+        usuario.AutenticadorConfigurado = true;
+
+        return await _repository.Update(usuario);
+    }
+
+
+    public async Task<bool> RestablecerAutenticador(int idUsuario)
+    {
+        Usuario usuario = await _repository.Get(u => u.IdUsuario == idUsuario);
+        if (usuario == null)
+        {
+            throw new TaskCanceledException("No se encontró el usuario");
+        }
+
+        usuario.SecretoAutenticador = null;
+        usuario.AutenticadorConfigurado = null;
+
+        return await _repository.Update(usuario);
+    }
+
+
     public async Task<Usuario> GetById(int idUsuario)
     {
         IQueryable<Usuario> query = await _repository.Consult(u => u.IdUsuario == idUsuario);

@@ -20,5 +20,7 @@ namespace Web.Models.ViewModels
 
         public int? EsActivo { get; set; }
 
+        public bool? AutenticadorConfigurado { get; set; }
+
     }
 }

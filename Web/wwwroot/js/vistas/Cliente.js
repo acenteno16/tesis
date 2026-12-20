@@ -21,11 +21,18 @@
             //{ "data": 'idTipoCliente', visible: false },
             { "data": 'tipoCliente' },
             {
-                defaultContent:
-                    '<button class="btn btn-primary btn-editar btn-sm mr-2"><i class="fas fa-pencil-alt"></i></button>' +
-                    '<button class="btn btn-danger btn-eliminar btn-sm"><i class="fas fa-trash-alt"></i></button>',
-                orderable: false,
-                searchable: false
+                "data": null,
+                "render": function (data, type, row) {
+                    let botones = '<button class="btn btn-primary btn-editar btn-sm mr-2"><i class="fas fa-pencil-alt"></i></button>';
+                    if (window.esAdmin) {
+                        botones += '<button class="btn btn-danger btn-eliminar btn-sm"><i class="fas fa-trash-alt"></i></button>';
+                    } else {
+                        botones += '<button class="btn btn-secondary btn-sm" disabled title="No tienes permisos para eliminar" style="cursor:not-allowed;"><i class="fas fa-trash-alt"></i></button>';
+                    }
+                    return botones;
+                },
+                "orderable": false,
+                "searchable": false
             }
         ],
         order: [[0, 'desc']],
@@ -114,7 +121,7 @@ $("#tbdata tbody").on("click", ".btn-eliminar", function () {
         fila = $(this).closest("tr");
     }
 
-    const data = tablaData.row(fila).data();
+    const data = tablaTipoCliente.row(fila).data();
 
     swal({
         title: "Esta Seguro?",
@@ -138,7 +145,7 @@ $("#tbdata tbody").on("click", ".btn-eliminar", function () {
                 return response.ok ? response.json() : Promise.reject(response)//si se devuelve la respuesta retorna el json si no cancela la promesa
             }).then(responseJson => {
                 if (responseJson.estado) {
-                    tablaData.row(fila).remove().draw()
+                    tablaTipoCliente.row(fila).remove().draw()
 
                     swal("Listo!", "Cliente Eliminado", "success")
                 } else {

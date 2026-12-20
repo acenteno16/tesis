@@ -338,7 +338,8 @@ public partial class VentaContext : DbContext
             entity.HasData(
                 new Rol { IdRol = 1, Descripcion = "Administrador", EsActivo = true, FechaRegistro = DateTime.Now },
                 new Rol { IdRol = 2, Descripcion = "Vendedor", EsActivo = true, FechaRegistro = DateTime.Now },
-                new Rol { IdRol = 3, Descripcion = "Supervisor", EsActivo = true, FechaRegistro = DateTime.Now }
+                new Rol { IdRol = 3, Descripcion = "Supervisor", EsActivo = true, FechaRegistro = DateTime.Now },
+                new Rol { IdRol = 4, Descripcion = "Bodega", EsActivo = true, FechaRegistro = DateTime.Now }
             );
         });
 
@@ -382,7 +383,9 @@ public partial class VentaContext : DbContext
                 new RolMenu { IdRolMenu = 14, IdRol = 3, IdMenu = 11, EsActivo = true, FechaRegistro = DateTime.Now },
                 new RolMenu { IdRolMenu = 15, IdRol = 1, IdMenu = 13, EsActivo = true, FechaRegistro = DateTime.Now },
                 new RolMenu { IdRolMenu = 16, IdRol = 1, IdMenu = 14, EsActivo = true, FechaRegistro = DateTime.Now },
-                new RolMenu { IdRolMenu = 17, IdRol = 1, IdMenu = 15, EsActivo = true, FechaRegistro = DateTime.Now }    
+                new RolMenu { IdRolMenu = 17, IdRol = 1, IdMenu = 15, EsActivo = true, FechaRegistro = DateTime.Now },
+                new RolMenu { IdRolMenu = 18, IdRol = 4, IdMenu = 8, EsActivo = true, FechaRegistro = DateTime.Now },
+                new RolMenu { IdRolMenu = 19, IdRol = 4, IdMenu = 9, EsActivo = true, FechaRegistro = DateTime.Now }
             );
         });
 
@@ -444,6 +447,11 @@ public partial class VentaContext : DbContext
                 .HasMaxLength(500)
                 .IsUnicode(false)
                 .HasColumnName("urlFoto");
+            entity.Property(e => e.SecretoAutenticador)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("secretoAutenticador");
+            entity.Property(e => e.AutenticadorConfigurado).HasColumnName("autenticadorConfigurado");
 
             entity.HasOne(d => d.IdRolNavigation).WithMany(p => p.Usuarios)
                 .HasForeignKey(d => d.IdRol)

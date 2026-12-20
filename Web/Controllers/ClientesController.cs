@@ -113,6 +113,7 @@ namespace Web.Controllers
         }
 
         [HttpDelete]
+        [Authorize(Roles = "1")]
         public async Task<IActionResult> DeleteCliente(int id)
         {
             GenericResponse<string> gResponse = new GenericResponse<string>();
