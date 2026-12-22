@@ -39,6 +39,11 @@ public class ProductoService : IProductoService
         return query.Include(c => c.IdCategoriaNavigation).ToList();
     }
 
+    public async Task<Producto> ObtenerProducto(int idProducto)
+    {
+        return await _repositoryProducto.Get(p => p.IdProducto == idProducto);
+    }
+
 
     public async Task<Producto> Create(Producto entityProduct, Stream photo = null, string namePhoto = "")
     {

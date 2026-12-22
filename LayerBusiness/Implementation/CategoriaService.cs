@@ -21,6 +21,11 @@ public class CategoriaService : ICategoriaService
         return query.ToList();
     }
 
+    public async Task<Categoria> ObtenerCategoria(int id)
+    {
+        return await _categoriaRepository.Get(c => c.IdCategoria == id);
+    }
+
     public async Task<Categoria> CreateCategoriaAsync(Categoria categoria)
     {
         try

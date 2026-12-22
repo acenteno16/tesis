@@ -161,5 +161,11 @@ public class AutoMapperProfile : Profile
         CreateMap<VMCliente, Cliente>()
             .ForPath(destino => destino.TipoCliente.Nombre, opt => opt.MapFrom(origen => origen.TipoCliente));
         #endregion
+
+        #region Auditoria
+        CreateMap<Auditoria, VMAuditoria>()
+            .ForMember(destino => destino.Usuario, opt => opt.MapFrom(origen => origen.IdUsuarioNavigation != null ? origen.IdUsuarioNavigation.Nombre : null))
+            .ForMember(destino => destino.FechaRegistro, opt => opt.MapFrom(origen => origen.FechaRegistro.HasValue ? origen.FechaRegistro.Value.ToString("dd/MM/yyyy HH:mm:ss") : null));
+        #endregion
     }
 }

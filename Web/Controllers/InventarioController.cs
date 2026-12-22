@@ -6,6 +6,7 @@ using LayerBusiness.Interface;
 using LayerEntity;
 using Newtonsoft.Json;
 using Microsoft.AspNetCore.Authorization;
+using Web.Utilities.Extensions;
 
 
 
@@ -17,11 +18,13 @@ public class InventarioController : Controller
     private readonly ICategoriaService _categoriaService;
     private readonly IProductoService _productoService;
     private readonly IMapper _mapper;
-    public InventarioController(ICategoriaService categoriaService, IMapper mapper, IProductoService productoService)
+    private readonly IAuditoriaService _auditoriaService;
+    public InventarioController(ICategoriaService categoriaService, IMapper mapper, IProductoService productoService, IAuditoriaService auditoriaService)
     {
         _categoriaService = categoriaService;
         _productoService = productoService;
         _mapper = mapper;
+        _auditoriaService = auditoriaService;
     }
 
     #region Categorias
@@ -48,6 +51,8 @@ public class InventarioController : Controller
 
             gResponse.Estado = true;
             gResponse.objeto= modelo;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Crear", "Categoria", categoria_creada.IdCategoria.ToString(), $"Categoría '{categoria_creada.Descripcion}' creada");
         }
         catch(Exception ex)
         {
@@ -70,6 +75,8 @@ public class InventarioController : Controller
 
             gResponse.Estado = true;
             gResponse.objeto = modelo;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Editar", "Categoria", categoria_editada.IdCategoria.ToString(), $"Categoría '{categoria_editada.Descripcion}' editada");
         }
         catch (Exception ex)
         {
@@ -87,7 +94,11 @@ public class InventarioController : Controller
         GenericResponse<string> gResponse = new();
         try
         {
+            Categoria categoria = await _categoriaService.ObtenerCategoria(idCategoria);
             gResponse.Estado = await _categoriaService.DeleteCategoriaAsync(idCategoria);
+
+            if (gResponse.Estado)
+                await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Eliminar", "Categoria", idCategoria.ToString(), $"Categoría '{categoria?.Descripcion}' eliminada");
         }
         catch(Exception ex)
         {
@@ -143,6 +154,8 @@ public class InventarioController : Controller
             vMProducto= _mapper.Map<VMProducto>(productoCreado);
             gResponse.Estado = true;
             gResponse.objeto= vMProducto;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Crear", "Producto", productoCreado.IdProducto.ToString(), $"Producto '{productoCreado.Descripcion}' creado");
         }
         catch (Exception ex)
         {
@@ -176,6 +189,8 @@ public class InventarioController : Controller
             vMProducto = _mapper.Map<VMProducto>(productoEditado);
             gResponse.Estado = true;
             gResponse.objeto = vMProducto;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Editar", "Producto", productoEditado.IdProducto.ToString(), $"Producto '{productoEditado.Descripcion}' editado");
         }
         catch (Exception ex)
         {
@@ -192,7 +207,11 @@ public class InventarioController : Controller
         GenericResponse<string> gResponse = new();
         try
         {
+            Producto producto = await _productoService.ObtenerProducto(idProducto);
             gResponse.Estado = await _productoService.Delete(idProducto);
+
+            if (gResponse.Estado)
+                await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Eliminar", "Producto", idProducto.ToString(), $"Producto '{producto?.Descripcion}' eliminado");
         }
         catch (Exception ex)
         {
@@ -243,6 +262,8 @@ public class InventarioController : Controller
             gResponse.Estado = true;
             gResponse.Mensaje = "Productos guardados correctamente";
             gResponse.objeto = productsViewModel;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Crear", "Producto", null, $"Carga masiva de {responseProductos.Count()} producto(s) desde Excel");
         }
         catch (Exception ex)
         {

@@ -41,6 +41,7 @@ public partial class VentaContext : DbContext
     public virtual DbSet<Venta> Venta { get; set; }
     public virtual DbSet<TipoCliente> TipoClientes { get; set; }
     public virtual DbSet<Cliente> Clientes { get; set; }
+    public virtual DbSet<Auditoria> Auditorias { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
     }
@@ -191,7 +192,8 @@ public partial class VentaContext : DbContext
                 new Menu { IdMenu = 12, Descripcion = "Reporte de Ventas", Controlador = "Reporte", PaginaAccion = "ReporteVentas", Icono = null, EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 5 },
                 new Menu { IdMenu = 13, Descripcion = "Clientes", Controlador = "Clientes", PaginaAccion = "Index", Icono = "fa fa-user", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 13 },
                 new Menu { IdMenu = 14, Descripcion = "Tipo de clientes", Controlador = "Administracion", PaginaAccion = "TipoCliente", Icono = "fa fa-users", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 2 },
-                new Menu { IdMenu = 15, Descripcion = "Cotización", Controlador = "Cotizacion", PaginaAccion = "Cotizacion", Icono = "fa fa-money", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 15 }
+                new Menu { IdMenu = 15, Descripcion = "Cotización", Controlador = "Cotizacion", PaginaAccion = "Cotizacion", Icono = "fa fa-money", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 15 },
+                new Menu { IdMenu = 16, Descripcion = "Auditoría", Controlador = "Auditoria", PaginaAccion = "Index", Icono = "fa fa-history", EsActivo = true, FechaRegistro = DateTime.Now, IdMenuPadre = 2 }
                 );
         });
 
@@ -385,7 +387,8 @@ public partial class VentaContext : DbContext
                 new RolMenu { IdRolMenu = 16, IdRol = 1, IdMenu = 14, EsActivo = true, FechaRegistro = DateTime.Now },
                 new RolMenu { IdRolMenu = 17, IdRol = 1, IdMenu = 15, EsActivo = true, FechaRegistro = DateTime.Now },
                 new RolMenu { IdRolMenu = 18, IdRol = 4, IdMenu = 8, EsActivo = true, FechaRegistro = DateTime.Now },
-                new RolMenu { IdRolMenu = 19, IdRol = 4, IdMenu = 9, EsActivo = true, FechaRegistro = DateTime.Now }
+                new RolMenu { IdRolMenu = 19, IdRol = 4, IdMenu = 9, EsActivo = true, FechaRegistro = DateTime.Now },
+                new RolMenu { IdRolMenu = 20, IdRol = 1, IdMenu = 16, EsActivo = true, FechaRegistro = DateTime.Now }
             );
         });
 
@@ -560,6 +563,42 @@ public partial class VentaContext : DbContext
                   .WithMany(p => p.Cliente)
                   .HasForeignKey(d => d.IdTipoCliente)
                   .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Auditoria>(entity =>
+        {
+            entity.HasKey(e => e.IdAuditoria);
+
+            entity.ToTable("Auditoria");
+
+            entity.Property(e => e.IdAuditoria).HasColumnName("idAuditoria");
+            entity.Property(e => e.IdUsuario).HasColumnName("idUsuario");
+            entity.Property(e => e.Accion)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("accion");
+            entity.Property(e => e.Entidad)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("entidad");
+            entity.Property(e => e.IdRegistro)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("idRegistro");
+            entity.Property(e => e.Descripcion)
+                .HasMaxLength(500)
+                .IsUnicode(false)
+                .HasColumnName("descripcion");
+            entity.Property(e => e.FechaRegistro)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime")
+                .HasColumnName("fechaRegistro");
+
+            entity.HasOne(d => d.IdUsuarioNavigation)
+                .WithMany()
+                .HasForeignKey(d => d.IdUsuario)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("FK__Auditoria__idUsuario");
         });
         #endregion
 

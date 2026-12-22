@@ -9,6 +9,8 @@ public interface IProductoService
     //RepositoryBD
     Task<List<Producto>> ListProduct();
 
+    Task<Producto> ObtenerProducto(int idProducto);
+
     Task<Producto> Create(Producto entityProduct, Stream photo = null, string namePhoto = "");
 
     Task<Producto> Update(Producto entityProduct, Stream photo = null, string namePhoto = "");

@@ -5,6 +5,7 @@ namespace LayerBusiness.Interface;
 public interface ICategoriaService
 {
     Task<List<Categoria>> GetAllCategoriasAsync();
+    Task<Categoria> ObtenerCategoria(int id);
     Task<Categoria> CreateCategoriaAsync(Categoria categoria);
     Task<Categoria> UpdateCategoriaAsync(Categoria categoria);
     Task<bool> DeleteCategoriaAsync(int id);

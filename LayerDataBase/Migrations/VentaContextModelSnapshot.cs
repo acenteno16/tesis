@@ -22,6 +22,56 @@ namespace LayerDataBase.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LayerEntity.Auditoria", b =>
+                {
+                    b.Property<int>("IdAuditoria")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("idAuditoria");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdAuditoria"));
+
+                    b.Property<string>("Accion")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("accion");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(500)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("Entidad")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("entidad");
+
+                    b.Property<DateTime?>("FechaRegistro")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasColumnName("fechaRegistro")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<string>("IdRegistro")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("idRegistro");
+
+                    b.Property<int?>("IdUsuario")
+                        .HasColumnType("int")
+                        .HasColumnName("idUsuario");
+
+                    b.HasKey("IdAuditoria");
+
+                    b.HasIndex("IdUsuario");
+
+                    b.ToTable("Auditoria", (string)null);
+                });
+
             modelBuilder.Entity("LayerEntity.Categoria", b =>
                 {
                     b.Property<int>("IdCategoria")
@@ -58,35 +108,35 @@ namespace LayerDataBase.Migrations
                             IdCategoria = 1,
                             Descripcion = "Computadoras",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 38, DateTimeKind.Local).AddTicks(6177)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 742, DateTimeKind.Local).AddTicks(3826)
                         },
                         new
                         {
                             IdCategoria = 2,
                             Descripcion = "Laptops",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 38, DateTimeKind.Local).AddTicks(6193)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 742, DateTimeKind.Local).AddTicks(3843)
                         },
                         new
                         {
                             IdCategoria = 3,
                             Descripcion = "Teclados",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 38, DateTimeKind.Local).AddTicks(6195)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 742, DateTimeKind.Local).AddTicks(3845)
                         },
                         new
                         {
                             IdCategoria = 4,
                             Descripcion = "Monitores",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 38, DateTimeKind.Local).AddTicks(6196)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 742, DateTimeKind.Local).AddTicks(3846)
                         },
                         new
                         {
                             IdCategoria = 5,
                             Descripcion = "Microfonos",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 38, DateTimeKind.Local).AddTicks(6198)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 742, DateTimeKind.Local).AddTicks(3848)
                         });
                 });
 
@@ -410,7 +460,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "DashBoard",
                             Descripcion = "DashBoard",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(517),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7394),
                             Icono = "fas fa-fw fa-tachometer-alt",
                             IdMenuPadre = 1,
                             PaginaAccion = "Index"
@@ -420,7 +470,7 @@ namespace LayerDataBase.Migrations
                             IdMenu = 2,
                             Descripcion = "Administración",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(525),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7404),
                             Icono = "fas fa-fw fa-cog",
                             IdMenuPadre = 2
                         },
@@ -429,7 +479,7 @@ namespace LayerDataBase.Migrations
                             IdMenu = 3,
                             Descripcion = "Inventario",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(528),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7406),
                             Icono = "fas fa-fw fa-clipboard-list",
                             IdMenuPadre = 3
                         },
@@ -438,7 +488,7 @@ namespace LayerDataBase.Migrations
                             IdMenu = 4,
                             Descripcion = "Ventas",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(542),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7408),
                             Icono = "fas fa-fw fa-tags",
                             IdMenuPadre = 4
                         },
@@ -447,7 +497,7 @@ namespace LayerDataBase.Migrations
                             IdMenu = 5,
                             Descripcion = "Reportes",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(544),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7410),
                             Icono = "fas fa-fw fa-chart-area",
                             IdMenuPadre = 5
                         },
@@ -457,7 +507,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Administracion",
                             Descripcion = "Usuarios",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(547),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7413),
                             IdMenuPadre = 2,
                             PaginaAccion = "Usuarios"
                         },
@@ -467,7 +517,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Administracion",
                             Descripcion = "Negocio",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(549),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7415),
                             IdMenuPadre = 2,
                             PaginaAccion = "Negocio"
                         },
@@ -477,7 +527,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Inventario",
                             Descripcion = "Categorias",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(551),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7417),
                             IdMenuPadre = 3,
                             PaginaAccion = "Categorias"
                         },
@@ -487,7 +537,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Inventario",
                             Descripcion = "Productos",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(553),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7419),
                             IdMenuPadre = 3,
                             PaginaAccion = "Productos"
                         },
@@ -497,7 +547,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Venta",
                             Descripcion = "Nueva Venta",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(556),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7421),
                             IdMenuPadre = 4,
                             PaginaAccion = "NuevaVenta"
                         },
@@ -507,7 +557,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Venta",
                             Descripcion = "Historial Venta",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(558),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7432),
                             IdMenuPadre = 4,
                             PaginaAccion = "HistorialVenta"
                         },
@@ -517,7 +567,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Reporte",
                             Descripcion = "Reporte de Ventas",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(560),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7434),
                             IdMenuPadre = 5,
                             PaginaAccion = "ReporteVentas"
                         },
@@ -527,7 +577,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Clientes",
                             Descripcion = "Clientes",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(562),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7436),
                             Icono = "fa fa-user",
                             IdMenuPadre = 13,
                             PaginaAccion = "Index"
@@ -538,7 +588,7 @@ namespace LayerDataBase.Migrations
                             Controlador = "Administracion",
                             Descripcion = "Tipo de clientes",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(565),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7439),
                             Icono = "fa fa-users",
                             IdMenuPadre = 2,
                             PaginaAccion = "TipoCliente"
@@ -549,10 +599,21 @@ namespace LayerDataBase.Migrations
                             Controlador = "Cotizacion",
                             Descripcion = "Cotización",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(567),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7441),
                             Icono = "fa fa-money",
                             IdMenuPadre = 15,
                             PaginaAccion = "Cotizacion"
+                        },
+                        new
+                        {
+                            IdMenu = 16,
+                            Controlador = "Auditoria",
+                            Descripcion = "Auditoría",
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 744, DateTimeKind.Local).AddTicks(7443),
+                            Icono = "fa fa-history",
+                            IdMenuPadre = 2,
+                            PaginaAccion = "Index"
                         });
                 });
 
@@ -677,7 +738,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdNumeroCorrelativo = 1,
                             CantidadDigitos = 6,
-                            FechaActualizacion = new DateTime(2026, 12, 19, 8, 56, 39, 41, DateTimeKind.Local).AddTicks(4428),
+                            FechaActualizacion = new DateTime(2026, 12, 22, 16, 54, 23, 745, DateTimeKind.Local).AddTicks(838),
                             Gestion = "Venta",
                             UltimoNumero = 7
                         });
@@ -758,7 +819,7 @@ namespace LayerDataBase.Migrations
                             CodigoBarra = "505050",
                             Descripcion = "Teclado Semi Mecanico Gamer Shiva K12",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 42, DateTimeKind.Local).AddTicks(1931),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 745, DateTimeKind.Local).AddTicks(7690),
                             IdCategoria = 3,
                             Marca = "REDRAGON",
                             Precio = 750.00m,
@@ -770,7 +831,7 @@ namespace LayerDataBase.Migrations
                             CodigoBarra = "101010",
                             Descripcion = "Computadora PC Core I5",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 42, DateTimeKind.Local).AddTicks(1943),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 745, DateTimeKind.Local).AddTicks(7697),
                             IdCategoria = 1,
                             Marca = "HALion",
                             Precio = 200.00m,
@@ -782,7 +843,7 @@ namespace LayerDataBase.Migrations
                             CodigoBarra = "707070",
                             Descripcion = "Monitor Mon Gamer de 32. 165HZ",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 42, DateTimeKind.Local).AddTicks(1946),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 745, DateTimeKind.Local).AddTicks(7701),
                             IdCategoria = 4,
                             Marca = "SAMSUNG",
                             Precio = 100.00m,
@@ -826,28 +887,28 @@ namespace LayerDataBase.Migrations
                             IdRol = 1,
                             Descripcion = "Administrador",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 43, DateTimeKind.Local).AddTicks(1328)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 746, DateTimeKind.Local).AddTicks(7446)
                         },
                         new
                         {
                             IdRol = 2,
                             Descripcion = "Vendedor",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 43, DateTimeKind.Local).AddTicks(1335)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 746, DateTimeKind.Local).AddTicks(7471)
                         },
                         new
                         {
                             IdRol = 3,
                             Descripcion = "Supervisor",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 43, DateTimeKind.Local).AddTicks(1337)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 746, DateTimeKind.Local).AddTicks(7474)
                         },
                         new
                         {
                             IdRol = 4,
                             Descripcion = "Bodega",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 43, DateTimeKind.Local).AddTicks(1339)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 746, DateTimeKind.Local).AddTicks(7477)
                         });
                 });
 
@@ -892,7 +953,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 1,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(908),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8473),
                             IdMenu = 1,
                             IdRol = 1
                         },
@@ -900,7 +961,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 2,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(914),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8486),
                             IdMenu = 6,
                             IdRol = 1
                         },
@@ -908,7 +969,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 3,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(916),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8488),
                             IdMenu = 7,
                             IdRol = 1
                         },
@@ -916,7 +977,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 4,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(918),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8489),
                             IdMenu = 8,
                             IdRol = 1
                         },
@@ -924,7 +985,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 5,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(920),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8492),
                             IdMenu = 9,
                             IdRol = 1
                         },
@@ -932,7 +993,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 6,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(922),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8493),
                             IdMenu = 10,
                             IdRol = 1
                         },
@@ -940,7 +1001,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 7,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(932),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8495),
                             IdMenu = 11,
                             IdRol = 1
                         },
@@ -948,7 +1009,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 8,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(934),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8496),
                             IdMenu = 12,
                             IdRol = 1
                         },
@@ -956,7 +1017,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 9,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(936),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8498),
                             IdMenu = 10,
                             IdRol = 2
                         },
@@ -964,7 +1025,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 10,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(937),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8499),
                             IdMenu = 11,
                             IdRol = 2
                         },
@@ -972,7 +1033,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 11,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(939),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8501),
                             IdMenu = 8,
                             IdRol = 3
                         },
@@ -980,7 +1041,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 12,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(941),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8503),
                             IdMenu = 9,
                             IdRol = 3
                         },
@@ -988,7 +1049,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 13,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(942),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8504),
                             IdMenu = 10,
                             IdRol = 3
                         },
@@ -996,7 +1057,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 14,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(945),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8506),
                             IdMenu = 11,
                             IdRol = 3
                         },
@@ -1004,7 +1065,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 15,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(947),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8507),
                             IdMenu = 13,
                             IdRol = 1
                         },
@@ -1012,7 +1073,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 16,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(949),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8508),
                             IdMenu = 14,
                             IdRol = 1
                         },
@@ -1020,7 +1081,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 17,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(950),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8510),
                             IdMenu = 15,
                             IdRol = 1
                         },
@@ -1028,7 +1089,7 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 18,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(952),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8511),
                             IdMenu = 8,
                             IdRol = 4
                         },
@@ -1036,9 +1097,17 @@ namespace LayerDataBase.Migrations
                         {
                             IdRolMenu = 19,
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(953),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8513),
                             IdMenu = 9,
                             IdRol = 4
+                        },
+                        new
+                        {
+                            IdRolMenu = 20,
+                            EsActivo = true,
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 747, DateTimeKind.Local).AddTicks(8514),
+                            IdMenu = 16,
+                            IdRol = 1
                         });
                 });
 
@@ -1107,14 +1176,14 @@ namespace LayerDataBase.Migrations
                             IdTipoDocumentoVenta = 1,
                             Descripcion = "Boleta",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(7439)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 748, DateTimeKind.Local).AddTicks(5096)
                         },
                         new
                         {
                             IdTipoDocumentoVenta = 2,
                             Descripcion = "Factura",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 44, DateTimeKind.Local).AddTicks(7445)
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 748, DateTimeKind.Local).AddTicks(5104)
                         });
                 });
 
@@ -1201,7 +1270,7 @@ namespace LayerDataBase.Migrations
                             Clave = "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
                             Correo = "cesarcerdapercussion07@gmail.com",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 45, DateTimeKind.Local).AddTicks(8676),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 750, DateTimeKind.Local).AddTicks(1759),
                             IdRol = 1,
                             Nombre = "Cesar Cerda",
                             NombreFoto = "ea5cd4eb7c3847f88dbdbb2cc05fb22a.JPG",
@@ -1214,7 +1283,7 @@ namespace LayerDataBase.Migrations
                             Clave = "e3305d67b4a28bdb1f4a5d3c3b1e31c90dc8967bd0f3018b5577062152eba57d",
                             Correo = "edwin.noviembre.0306@gmail.com",
                             EsActivo = true,
-                            FechaRegistro = new DateTime(2026, 12, 19, 8, 56, 39, 45, DateTimeKind.Local).AddTicks(8683),
+                            FechaRegistro = new DateTime(2026, 12, 22, 16, 54, 23, 750, DateTimeKind.Local).AddTicks(1773),
                             IdRol = 1,
                             Nombre = "Pedro Cuadra",
                             NombreFoto = "ea5cd4eb7c3847f88dbdbb2cc05fb22a.JPG",
@@ -1288,6 +1357,17 @@ namespace LayerDataBase.Migrations
                     b.HasIndex("IdUsuario");
 
                     b.ToTable("Venta");
+                });
+
+            modelBuilder.Entity("LayerEntity.Auditoria", b =>
+                {
+                    b.HasOne("LayerEntity.Usuario", "IdUsuarioNavigation")
+                        .WithMany()
+                        .HasForeignKey("IdUsuario")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("FK__Auditoria__idUsuario");
+
+                    b.Navigation("IdUsuarioNavigation");
                 });
 
             modelBuilder.Entity("LayerEntity.Cliente", b =>

@@ -9,6 +9,7 @@ using DinkToPdf.Contracts;
 using DinkToPdf;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using Web.Utilities.Extensions;
 
 namespace Web.Controllers;
 
@@ -20,17 +21,20 @@ public class VentaController : Controller
     private readonly IVentaService _ventaService;
     private readonly IMapper _mapper;
     private readonly IConverter _converter;
+    private readonly IAuditoriaService _auditoriaService;
 
 
 
     public VentaController(ITipoDocumentoVentaService tipoDocumentoService,
         IVentaService ventaService,
-        IMapper mapper,IConverter converter)
+        IMapper mapper,IConverter converter,
+        IAuditoriaService auditoriaService)
     {
         _tipoDocumentoService = tipoDocumentoService;
         _ventaService = ventaService;
         _mapper = mapper;
         _converter = converter;
+        _auditoriaService = auditoriaService;
     }
 
     #region VentaNueva
@@ -73,6 +77,13 @@ public class VentaController : Controller
             Venta ventaRegistrada = await _ventaService.Registrar(ventaRegistrar);
             gResponse.Estado = true;
             gResponse.objeto = _mapper.Map<VMVenta>(ventaRegistrada);
+
+            await _auditoriaService.Registrar(
+                User.ObtenerIdUsuario(),
+                "Venta",
+                "Venta",
+                ventaRegistrada.NumeroVenta,
+                $"Venta registrada N° {ventaRegistrada.NumeroVenta} por C$ {ventaRegistrada.Total:0.00}");
         }
         catch (Exception ex)
         {

@@ -1,0 +1,78 @@
+@page
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Estilos {
+    <!-- ============================================================
+    =ESTILOS PARA ESTA PAGINA
+    ===============================================================-->
+    <link rel="stylesheet" href="~/vendor/datatables/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/vendor/datatables/extensiones/css/responsive.dataTables.min.css">
+    <link rel="stylesheet" href="~/vendor/datatables/extensiones/css/buttons.dataTables.min.css">
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3" style="background-color: rgb(43, 50, 69) !important;">
+        <h6 class="m-0 font-weight-bold text-white">Bitácora de auditoría</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="cboAccion">Acción</label>
+                <select class="form-control form-control-sm" id="cboAccion">
+                    <option value="">Todas</option>
+                    <option value="Crear">Crear</option>
+                    <option value="Editar">Editar</option>
+                    <option value="Eliminar">Eliminar</option>
+                    <option value="Venta">Venta</option>
+                </select>
+            </div>
+            <div class="col-sm-3">
+                <label for="cboEntidad">Módulo</label>
+                <select class="form-control form-control-sm" id="cboEntidad">
+                    <option value="">Todos</option>
+                    <option value="Producto">Producto</option>
+                    <option value="Categoria">Categoria</option>
+                    <option value="Cliente">Cliente</option>
+                    <option value="Usuario">Usuario</option>
+                    <option value="Venta">Venta</option>
+                </select>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-sm-12">
+                <table class="table table-bordered" id="tbdata" cellspacing="0" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Usuario</th>
+                            <th>Acción</th>
+                            <th>Módulo</th>
+                            <th>Registro</th>
+                            <th>Descripción</th>
+                            <th>Fecha y hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- ============================================================
+    =SCRIPTS PARA ESTA PAGINA
+    ===============================================================-->
+    <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="~/vendor/datatables/extensiones/js/dataTables.responsive.min.js"></script>
+    <script src="~/vendor/datatables/extensiones/js/dataTables.buttons.min.js"></script>
+    <script src="~/vendor/datatables/extensiones/js/jszip.min.js"></script>
+    <script src="~/vendor/datatables/extensiones/js/buttons.html5.min.js"></script>
+    <script src="~/vendor/datatables/extensiones/js/buttons.print.min.js"></script>
+
+    <script src="~/js/vistas/Auditoria.js"></script>
+}

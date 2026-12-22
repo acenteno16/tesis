@@ -7,25 +7,28 @@ using LayerEntity;
 using Newtonsoft.Json;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using Web.Utilities.Extensions;
 
 namespace Web.Controllers;
 
 [Authorize]
 public class AdministracionController : Controller
 {
-    private readonly IUsuarioService _usuarioService; 
+    private readonly IUsuarioService _usuarioService;
     private readonly IMapper _mapper;
     private readonly IRoleService _roleService;
     private readonly ITipoClienteService _tipoClienteService;
 
     private readonly INegocioService _negocioService;
+    private readonly IAuditoriaService _auditoriaService;
 
     public AdministracionController(
-        IUsuarioService usuarioService, 
-        IMapper mapper, 
+        IUsuarioService usuarioService,
+        IMapper mapper,
         IRoleService roleService,
         INegocioService negocioService,
-        ITipoClienteService tipoClienteService
+        ITipoClienteService tipoClienteService,
+        IAuditoriaService auditoriaService
     )
     {
         _usuarioService = usuarioService;
@@ -33,6 +36,7 @@ public class AdministracionController : Controller
         _roleService=roleService;
         _negocioService=negocioService;
         _tipoClienteService= tipoClienteService;
+        _auditoriaService = auditoriaService;
     }
 
 
@@ -91,6 +95,8 @@ public class AdministracionController : Controller
             vmUsuario=_mapper.Map<VMUsuario>(usuario_creado);
             gResponse.Estado = true;
             gResponse.objeto = vmUsuario;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Crear", "Usuario", usuario_creado.IdUsuario.ToString(), $"Usuario '{usuario_creado.Nombre}' creado");
         }
         catch(Exception ex)
         {
@@ -128,6 +134,8 @@ public class AdministracionController : Controller
             vmUsuario = _mapper.Map<VMUsuario>(usuarii_editado);
             gResponse.Estado = true;
             gResponse.objeto = vmUsuario;
+
+            await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Editar", "Usuario", usuarii_editado.IdUsuario.ToString(), $"Usuario '{usuarii_editado.Nombre}' editado");
         }
         catch (Exception ex)
         {
@@ -144,7 +152,11 @@ public class AdministracionController : Controller
 
         try
         {
+            Usuario usuario = await _usuarioService.GetById(idUsuario);
             gResponse.Estado = await _usuarioService.Delete(idUsuario);
+
+            if (gResponse.Estado)
+                await _auditoriaService.Registrar(User.ObtenerIdUsuario(), "Eliminar", "Usuario", idUsuario.ToString(), $"Usuario '{usuario?.Nombre}' eliminado");
         }
         catch (Exception ex)
         {

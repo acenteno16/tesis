@@ -62,6 +62,8 @@ public static class Dependency
 
         services.AddScoped<ICotizacionService, CotizacionService>();
 
+        services.AddScoped<IAuditoriaService, AuditoriaService>();
+
     }
 
 }
