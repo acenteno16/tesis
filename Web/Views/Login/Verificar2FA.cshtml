@@ -36,10 +36,42 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* Indicador de carga al enviar el código */
+        .overlay-carga {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+        .overlay-carga.visible { display: flex; }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #d1d3e2;
+            border-top-color: #4e73df;
+            border-radius: 50%;
+            animation: giro 0.8s linear infinite;
+        }
+        @@keyframes giro { to { transform: rotate(360deg); } }
+        .overlay-carga .texto {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #1f2c4f;
+        }
     </style>
 </head>
 
 <body>
+    <div class="overlay-carga" id="overlayCarga">
+        <div class="spinner"></div>
+        <div class="texto">Verificando...</div>
+    </div>
+
     <div class="container">
 
         <div class="row justify-content-center">
@@ -104,6 +136,22 @@
         </div>
 
     </div>
+
+    <script>
+        (function () {
+            var form = document.querySelector('form');
+            if (!form) return;
+            form.addEventListener('submit', function () {
+                var overlay = document.getElementById('overlayCarga');
+                var btn = form.querySelector('button[type="submit"]');
+                if (overlay) overlay.classList.add('visible');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Verificando...';
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

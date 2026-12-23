@@ -19,6 +19,7 @@ public class VentaController : Controller
     //depencias de abstraccion de servicios
     private readonly ITipoDocumentoVentaService _tipoDocumentoService;
     private readonly IVentaService _ventaService;
+    private readonly INegocioService _negocioService;
     private readonly IMapper _mapper;
     private readonly IConverter _converter;
     private readonly IAuditoriaService _auditoriaService;
@@ -27,11 +28,13 @@ public class VentaController : Controller
 
     public VentaController(ITipoDocumentoVentaService tipoDocumentoService,
         IVentaService ventaService,
+        INegocioService negocioService,
         IMapper mapper,IConverter converter,
         IAuditoriaService auditoriaService)
     {
         _tipoDocumentoService = tipoDocumentoService;
         _ventaService = ventaService;
+        _negocioService = negocioService;
         _mapper = mapper;
         _converter = converter;
         _auditoriaService = auditoriaService;
@@ -136,6 +139,23 @@ public class VentaController : Controller
         var archivoPDF =_converter.Convert(pdf);
 
         return File(archivoPDF, "application/pdf");
+    }
+
+
+    //vista HTML en formato de ticket térmico de 80 mm para imprimir en impresora de etiqueta
+    [HttpGet]
+    public async Task<IActionResult> TicketVenta(string numeroVenta)
+    {
+        VMVenta vmVenta = _mapper.Map<VMVenta>(await _ventaService.Detalle(numeroVenta));
+        VMNegocio vmNegocio = _mapper.Map<VMNegocio>(await _negocioService.Get());
+
+        VMPDFVenta modeloTicket = new()
+        {
+            negocio = vmNegocio,
+            venta = vmVenta
+        };
+
+        return View(modeloTicket);
     }
     #endregion
 

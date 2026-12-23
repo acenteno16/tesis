@@ -1,6 +1,16 @@
 ﻿
 let valorImpuesto = 0;
 
+// Selecciona "Factura" en el combo de tipo de documento de venta
+function SeleccionarFacturaPorDefecto() {
+    const opcionFactura = $("#cboTipoDocumentoVenta option").filter(function () {
+        return $(this).text().trim().toLowerCase() === "factura";
+    });
+    if (opcionFactura.length > 0) {
+        $("#cboTipoDocumentoVenta").val(opcionFactura.val());
+    }
+}
+
 $(document).ready(function () {
 
     $("#txtSubTotal").val("0.00");
@@ -19,6 +29,9 @@ $(document).ready(function () {
                     $("<option>").val(item.idTipoDocumentoVenta).text(item.descripcion)
                 )
             })
+
+            // Dejar "Factura" seleccionada por defecto al cargar el módulo
+            SeleccionarFacturaPorDefecto();
 
         }
     })
@@ -327,10 +340,20 @@ $("#btnTerminarVenta").on("click", function ()
             MostrarPrecioProductos();
             $("#txtDocumentoCliente").val("")
             $("#txtNombreCliente").val("")
-            $("#cboTipoDocumentoVenta").val($("#cboTipoDocumentoVenta option:first").val())
+            SeleccionarFacturaPorDefecto()
             $("#cboBuscarCliente").val($("#cboBuscarCliente option:first").val())
 
-            swal("Venta Registrada!", `Numero Venta:${responseJson.objeto.numeroVenta}`, "success")
+            const numeroVenta = responseJson.objeto.numeroVenta;
+
+            swal({
+                title: "Venta Registrada!",
+                html: true,
+                text: `Numero Venta: <strong>${numeroVenta}</strong><br/><br/>` +
+                    `<a href="/Venta/MostrarPDFVenta?numeroVenta=${numeroVenta}" target="_blank" class="btn btn-primary btn-sm" style="margin:3px;">Imprimir A4</a>` +
+                    `<a href="/Venta/TicketVenta?numeroVenta=${numeroVenta}" target="_blank" class="btn btn-info btn-sm" style="margin:3px;">Ticket 80mm</a>`,
+                type: "success",
+                confirmButtonText: "Cerrar"
+            })
 
         } else {
             swal("Error!", "No se pudo registrar la venta", "error")

@@ -1,0 +1,236 @@
+@model Web.Models.ViewModels.VMPDFVenta
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ES">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ticket @Model.venta.NumeroVenta</title>
+    <style>
+        /* Tamaño de papel para impresora térmica de 80 mm */
+        @@page {
+            size: 80mm auto;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            color: #000000;
+            font-family: 'Courier New', Courier, 'Lucida Console', monospace;
+        }
+
+        body {
+            width: 80mm;
+        }
+
+        .ticket {
+            width: 80mm;
+            padding: 3mm 2mm;
+            font-size: 11px;
+            line-height: 1.35;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .centro { text-align: center; }
+        .izq    { text-align: left; }
+        .der    { text-align: right; }
+
+        .negocio {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .info {
+            text-align: center;
+            margin: 1mm 0;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 1mm;
+        }
+        .logo img {
+            max-width: 60mm;
+            max-height: 16mm;
+            object-fit: contain;
+        }
+
+        hr.sep {
+            border: 0;
+            border-top: 1px dashed #000;
+            margin: 2mm 0;
+        }
+
+        table.items {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        table.items th {
+            text-align: left;
+            font-size: 11px;
+            padding: 1mm 0;
+            border-bottom: 1px solid #000;
+        }
+        table.items th.c, table.items td.c { text-align: center; width: 10mm; }
+        table.items th.r, table.items td.r { text-align: right; width: 24mm; }
+        table.items td {
+            padding: 1mm 0;
+            vertical-align: top;
+            font-size: 11px;
+        }
+
+        table.totales {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table.totales td {
+            padding: 0.6mm 0;
+        }
+        table.totales .grande td {
+            font-weight: bold;
+            font-size: 13px;
+            border-top: 1px solid #000;
+        }
+
+        .gracias {
+            text-align: center;
+            margin-top: 2mm;
+            font-weight: bold;
+        }
+
+        /* Barra de botones solo visible en pantalla, no se imprime */
+        .toolbar {
+            width: 80mm;
+            margin: 4mm auto 0 auto;
+            text-align: center;
+        }
+        .toolbar button {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            padding: 6px 14px;
+            margin: 0 4px;
+            cursor: pointer;
+        }
+
+        @@media print {
+            .no-print { display: none !important; }
+            .toolbar { display: none !important; }
+            html, body { width: 80mm; background: #fff; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticket">
+        @if (!string.IsNullOrEmpty(Model.negocio.UrlLogo))
+        {
+            <div class="logo">
+                <img src="@Model.negocio.UrlLogo" alt="logo" />
+            </div>
+        }
+
+        <div class="negocio">@Model.negocio.Nombre</div>
+
+        <div class="info">
+            @if (!string.IsNullOrEmpty(Model.negocio.Direccion))
+            {
+                <div>@Model.negocio.Direccion</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.negocio.Telefono))
+            {
+                <div>Tel: @Model.negocio.Telefono</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.negocio.Correo))
+            {
+                <div>@Model.negocio.Correo</div>
+            }
+        </div>
+
+        <hr class="sep" />
+
+        <div>N° VENTA: @Model.venta.NumeroVenta</div>
+        <div>FECHA: @Model.venta.FechaRegistro</div>
+        @if (!string.IsNullOrEmpty(Model.venta.TipoDocumentoVenta))
+        {
+            <div>DOCUMENTO: @Model.venta.TipoDocumentoVenta</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.venta.NombreCliente))
+        {
+            <div>CLIENTE: @Model.venta.NombreCliente</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.venta.DocumentoCliente))
+        {
+            <div>RUC/CI: @Model.venta.DocumentoCliente</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.venta.Usuario))
+        {
+            <div>ATENDIDO POR: @Model.venta.Usuario</div>
+        }
+
+        <hr class="sep" />
+
+        <table class="items">
+            <thead>
+                <tr>
+                    <th>PRODUCTO</th>
+                    <th class="c">CANT</th>
+                    <th class="r">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.venta.DetalleVenta)
+                {
+                    <tr>
+                        <td>@item.DescripcionProducto</td>
+                        <td class="c">@item.Cantidad</td>
+                        <td class="r">@Model.negocio.SimboloMoneda @item.Total</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <hr class="sep" />
+
+        <table class="totales">
+            <tr>
+                <td class="izq">SUBTOTAL</td>
+                <td class="der">@Model.negocio.SimboloMoneda @Model.venta.SubTotal</td>
+            </tr>
+            <tr>
+                <td class="izq">IGV</td>
+                <td class="der">@Model.negocio.SimboloMoneda @Model.venta.ImpuestoTotal</td>
+            </tr>
+            <tr class="grande">
+                <td class="izq">TOTAL</td>
+                <td class="der">@Model.negocio.SimboloMoneda @Model.venta.Total</td>
+            </tr>
+        </table>
+
+        <div class="gracias">¡Gracias por su compra!</div>
+    </div>
+
+    <div class="toolbar no-print">
+        <button type="button" onclick="window.print()">Imprimir</button>
+        <button type="button" onclick="window.close()">Cerrar</button>
+    </div>
+
+    <script>
+        // Abre automáticamente el diálogo de impresión para que elija la impresora de etiqueta.
+        window.addEventListener('load', function () {
+            setTimeout(function () { window.print(); }, 250);
+        });
+    </script>
+</body>
+</html>
